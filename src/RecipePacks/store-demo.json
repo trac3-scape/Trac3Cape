@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 2,
+  "name": "Store Demo — экспериментальный флаг",
+  "module": "gestalt",
+  "recipeID": "store-demo",
+  "warning": "Может менять поведение настройки устройства. Сохраняйте оригинал."
+}

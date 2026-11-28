@@ -1,0 +1,66 @@
+name: Build Trac3Cape
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'trac3cape-v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Generate Xcode project metadata
+        run: node tools/xcode-project.cjs
+
+      - name: Build unsigned arm64 IPA
+        run: |
+          node tools/create-recipe-packs.cjs
+          chmod +x build.sh
+          ./build.sh
+
+      - name: Verify artifacts
+        run: node tests/verify-artifacts.cjs
+
+      - name: Upload workflow artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: Trac3Cape-${{ github.run_number }}
+          path: |
+            output/Trac3Cape-1.0.0.ipa
+            output/Trac3Cape-1.0.0-source.zip
+            output/Trac3Cape-recipe-packs.zip
+            output/artifacts.json
+            output/verification.json
+
+      - name: Publish GitHub Release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || format('trac3cape-build-{0}', github.run_number) }}
+        run: |
+          assets=(
+            output/Trac3Cape-1.0.0.ipa
+            output/Trac3Cape-1.0.0-source.zip
+            output/Trac3Cape-recipe-packs.zip
+            output/artifacts.json
+            output/verification.json
+          )
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            gh release upload "$RELEASE_TAG" "${assets[@]}" --clobber
+          else
+            gh release create "$RELEASE_TAG" "${assets[@]}" \
+              --target "$GITHUB_SHA" \
+              --title "Trac3Cape $RELEASE_TAG" \
+              --notes "Unsigned arm64 IPA. Sign it with a device-valid certificate/installer before installation."
+          fi

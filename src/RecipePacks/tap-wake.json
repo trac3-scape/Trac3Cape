@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 2,
+  "name": "Пробуждение касанием",
+  "module": "lockscreen",
+  "recipeID": "tap-wake",
+  "warning": "Требует поддержки сенсорного контроллера."
+}

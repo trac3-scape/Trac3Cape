@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 2,
+  "name": "Ограничение зарядки до 80%",
+  "module": "gestalt",
+  "recipeID": "charge-limit",
+  "warning": "Работа контроллера зарядки этим флагом не подтверждается."
+}

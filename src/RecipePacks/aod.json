@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 2,
+  "name": "Always-On Display",
+  "module": "lockscreen",
+  "recipeID": "aod",
+  "warning": "Флаг не добавляет аппаратную поддержку Always-On."
+}

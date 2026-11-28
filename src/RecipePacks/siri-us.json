@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 2,
+  "name": "Siri AI — регион США",
+  "module": "gestalt",
+  "recipeID": "siri-us",
+  "warning": "Меняет региональные флаги; доступ к AI этим не гарантируется."
+}

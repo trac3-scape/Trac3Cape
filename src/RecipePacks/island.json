@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 2,
+  "name": "Dynamic Island — флаг",
+  "module": "island",
+  "recipeID": "island",
+  "warning": "Положение задаётся отдельно в MobileGestalt Lab. Флаг не подтверждает правильную раскладку."
+}

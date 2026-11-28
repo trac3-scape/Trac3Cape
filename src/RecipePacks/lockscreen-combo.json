@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 2,
+  "name": "Экран блокировки: AOD + касание",
+  "module": "themes",
+  "recipeID": "lockscreen-combo",
+  "warning": "Комплект флагов; каждый аппаратный эффект проверяется отдельно."
+}

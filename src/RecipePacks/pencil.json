@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 2,
+  "name": "Apple Pencil — флаг",
+  "module": "gestalt",
+  "recipeID": "pencil",
+  "warning": "Не добавляет физическую поддержку Apple Pencil."
+}

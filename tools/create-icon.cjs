@@ -1,0 +1,9 @@
+const fs=require('node:fs'),path=require('node:path'),zlib=require('node:zlib');
+const {crc32}=require('./archive.cjs');
+const root=path.resolve(__dirname,'..','src');
+const sizes={'AppIcon.png':1024,'AppIcon60x60@2x.png':120,'AppIcon60x60@3x.png':180,'AppIcon40x40@2x.png':80,'AppIcon40x40@3x.png':120,'AppIcon29x29@2x.png':58,'AppIcon29x29@3x.png':87,'AppIcon20x20@2x.png':40,'AppIcon20x20@3x.png':60};
+const polygon=[[242,298],[405,298],[515,609],[647,298],[808,298],[596,754],[432,754]];
+function inside(x,y){let hit=false;for(let i=0,j=polygon.length-1;i<polygon.length;j=i++){const [xi,yi]=polygon[i],[xj,yj]=polygon[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)hit=!hit;}return hit;}
+function pixel(x,y){if(inside(x,y)||(x>=235&&x<789&&y>=821&&y<831))return [255,46,61];if((x-512)**2+(y-512)**2<360**2)return [82,8,18];return [4,3,4];}
+function chunk(type,data){const name=Buffer.from(type),size=Buffer.alloc(4),crc=Buffer.alloc(4);size.writeUInt32BE(data.length);crc.writeUInt32BE(crc32(Buffer.concat([name,data])));return Buffer.concat([size,name,data,crc]);}
+for(const [name,size] of Object.entries(sizes)){const raw=Buffer.alloc((size*3+1)*size);const samples=size>256?1:4;for(let y=0;y<size;y++){const row=y*(size*3+1);for(let x=0;x<size;x++){const rgb=[0,0,0];for(let sy=0;sy<samples;sy++)for(let sx=0;sx<samples;sx++){const c=pixel((x+(sx+.5)/samples)*1024/size,(y+(sy+.5)/samples)*1024/size);for(let i=0;i<3;i++)rgb[i]+=c[i];}for(let i=0;i<3;i++)raw[row+1+x*3+i]=Math.round(rgb[i]/samples**2);}}const header=Buffer.alloc(13);header.writeUInt32BE(size);header.writeUInt32BE(size,4);header[8]=8;header[9]=2;const png=Buffer.concat([Buffer.from([137,80,78,71,13,10,26,10]),chunk('IHDR',header),chunk('IDAT',zlib.deflateSync(raw)),chunk('IEND',Buffer.alloc(0))]);fs.writeFileSync(path.join(root,name),png);}console.log('Generated nine Trac3Cape icons.');

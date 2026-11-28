@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 2,
+  "name": "Насыщенность Always-On",
+  "module": "lockscreen",
+  "recipeID": "aod-vibrancy",
+  "warning": "Требует работающего Always-On Display."
+}

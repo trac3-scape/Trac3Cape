@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 2,
+  "name": "Stage Manager — флаг",
+  "module": "layouts",
+  "recipeID": "stage-manager",
+  "warning": "На iPhone функция может отсутствовать даже после записи."
+}

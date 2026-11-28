@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 2,
+  "name": "Звук при включении iPhone",
+  "module": "sounds",
+  "recipeID": "boot-chime",
+  "warning": "Зависит от оборудования и загрузчика устройства."
+}

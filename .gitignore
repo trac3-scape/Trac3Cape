@@ -1,0 +1,10 @@
+.toolchain/
+build/
+output/
+site-browser/
+site-browser-mobile/
+.DS_Store
+*.xcuserstate
+xcuserdata/
+*.p12
+*.mobileprovision

@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 2,
+  "name": "Обнаружение аварии — флаг",
+  "module": "gestalt",
+  "recipeID": "collision-sos",
+  "warning": "Нельзя считать этот флаг подтверждением работы экстренного вызова."
+}

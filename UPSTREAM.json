@@ -1,0 +1,164 @@
+{
+  "repository": "https://github.com/murk-sus/kamui-escape",
+  "commit": "b53259242b43fd11a14542d8aff48c4a5f74ccc0",
+  "fetchedAt": "2026-11-13T14:05:21.923Z",
+  "license": "MIT",
+  "files": [
+    {
+      "path": "LICENSE",
+      "gitBlob": "06bb4ffee5f6e2ed7dc7d993a35ad8f560debc67"
+    },
+    {
+      "path": "README.md",
+      "gitBlob": "318d25601b6a458d63dc0d02963862d302ef47ee"
+    },
+    {
+      "path": "build.sh",
+      "gitBlob": "b38327669d6c1383ac522c3b5c42bb9e5b01f432"
+    },
+    {
+      "path": "docs/EXPLOIT.md",
+      "gitBlob": "dbbc107e87cd1f2e45e9e6e726782ab3b77a30b3"
+    },
+    {
+      "path": "src/AppDelegate.h",
+      "gitBlob": "485f9a569a1d1ad906ed82c8b62acf56d3f8b275"
+    },
+    {
+      "path": "src/AppDelegate.m",
+      "gitBlob": "91f69350fb14cbfb561cf12135398503aa124537"
+    },
+    {
+      "path": "src/AppIcon.png",
+      "gitBlob": "c793b39d9c50a27bea22ec615f467fed4c864c67"
+    },
+    {
+      "path": "src/BQCore.h",
+      "gitBlob": "898ed3b84b0a74cc63d350426059b50172431b99"
+    },
+    {
+      "path": "src/BQCore.m",
+      "gitBlob": "73fcb4233dcdc74e7b0e40d18f1a8aa60616151b"
+    },
+    {
+      "path": "src/BQUI.h",
+      "gitBlob": "9de3891cd286565a98b1b2235636e90ca5ee3866"
+    },
+    {
+      "path": "src/BQUI.m",
+      "gitBlob": "1ca3d9cd02c433583926303537f716b2b6ead643"
+    },
+    {
+      "path": "src/CacheExtraEditVC.h",
+      "gitBlob": "bcca8603fdb91350d2d8453bf5c682c900fd73e6"
+    },
+    {
+      "path": "src/CacheExtraEditVC.m",
+      "gitBlob": "1a27730b78334b5c474eea5bc137cbfa0e005037"
+    },
+    {
+      "path": "src/FilesVC.h",
+      "gitBlob": "d966e070436fd043773ec6743d75f19b8f6df974"
+    },
+    {
+      "path": "src/FilesVC.m",
+      "gitBlob": "e8069d4f17897870d5e94b628a748d770b29de50"
+    },
+    {
+      "path": "src/GestaltVC.h",
+      "gitBlob": "cb25a5e8759550e6c8eac843e7df6a0bb991a575"
+    },
+    {
+      "path": "src/GestaltVC.m",
+      "gitBlob": "d86da925f639f9bb3f1ecd9a1df52a9b1e4ad8b1"
+    },
+    {
+      "path": "src/Info.plist",
+      "gitBlob": "32d4571f86932d200e134058a467550096af3f88"
+    },
+    {
+      "path": "src/LogVC.h",
+      "gitBlob": "40dac005472bd1d60f483b78fe94083c8e3f566d"
+    },
+    {
+      "path": "src/LogVC.m",
+      "gitBlob": "213d1d82aca8c4bc3f9a56a787f91d0d0c4eb11d"
+    },
+    {
+      "path": "src/PosterBoardVC.h",
+      "gitBlob": "c2e591098e93f034f9953ec635d4b42b25a97461"
+    },
+    {
+      "path": "src/PosterBoardVC.m",
+      "gitBlob": "0ab57972903e7876c2b7272460c219ea4838e610"
+    },
+    {
+      "path": "src/RootTabBarController.h",
+      "gitBlob": "ef1ab288d585709b284d32ae0d817acb34b8c233"
+    },
+    {
+      "path": "src/RootTabBarController.m",
+      "gitBlob": "2a8ee10ecaf1ba2c85526eeb5c3fe1a658f9e70c"
+    },
+    {
+      "path": "src/SceneDelegate.h",
+      "gitBlob": "0ef09231ba631e3a564a365b9e73682c763e9787"
+    },
+    {
+      "path": "src/SceneDelegate.m",
+      "gitBlob": "bce3ec3e04ef6244b631cdacdea487b571aa928a"
+    },
+    {
+      "path": "src/SettingsVC.h",
+      "gitBlob": "7137e6df1b22f3dd00ef7230ec7bdd65334533f6"
+    },
+    {
+      "path": "src/SettingsVC.m",
+      "gitBlob": "d590b749651793314feae01073f432c696ace69a"
+    },
+    {
+      "path": "src/TendiesExploreVC.h",
+      "gitBlob": "bed44340c5c76d856e3226f92514b3684eaa9c66"
+    },
+    {
+      "path": "src/TendiesExploreVC.m",
+      "gitBlob": "bdcdc5a807685e605b567885809b4795739987d5"
+    },
+    {
+      "path": "src/ar.lproj/Localizable.strings",
+      "gitBlob": "81bbe30d1631c7c0ba0598f30ac42a56c9322f98"
+    },
+    {
+      "path": "src/en.lproj/Localizable.strings",
+      "gitBlob": "485d5ef91eacc63e39008b5f70c0782f5f8a8a8b"
+    },
+    {
+      "path": "src/ko.lproj/Localizable.strings",
+      "gitBlob": "21aff0fbcc7d1f3dc359a8d7ee2fa37553ba47d0"
+    },
+    {
+      "path": "src/main.m",
+      "gitBlob": "e4a9eb6870c699ca5da99cfabc38c5787c09b94c"
+    },
+    {
+      "path": "src/respring.html",
+      "gitBlob": "d7c73b0c50a218cb70e44de927add355476e2737"
+    },
+    {
+      "path": "src/ru.lproj/Localizable.strings",
+      "gitBlob": "7a3436ec24e1237382c78ca64aed704719202905"
+    },
+    {
+      "path": "src/tr.lproj/Localizable.strings",
+      "gitBlob": "29750c91f91bf48cfb904ae90945af37895e67ee"
+    },
+    {
+      "path": "src/uk.lproj/Localizable.strings",
+      "gitBlob": "89fb8b8c6d89dfdc06a3bae90a27d1302099eb4a"
+    },
+    {
+      "path": "src/vi.lproj/Localizable.strings",
+      "gitBlob": "8bc30ecc17e09c3e3b8b4282053cd2ecbb697bec"
+    }
+  ]
+}
