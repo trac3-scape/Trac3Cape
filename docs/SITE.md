@@ -11,5 +11,4 @@ node tools/site.cjs
 node tests/verify-site.cjs
 ```
 
-The GitHub Actions workflow publishes the same artifacts as workflow artifacts and release assets. Use the supported runner label `macos-14`; `macos-14-arm64-us-xl` is not a valid GitHub-hosted runner label.
-
+The GitHub Actions workflow publishes the same artifacts as workflow artifacts and release assets. Use the supported ARM64 runner label `macos-15`; `macos-14-arm64-us-xl` is not a valid GitHub-hosted runner label.
