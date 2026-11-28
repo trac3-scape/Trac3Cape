@@ -22,6 +22,6 @@ if(process.argv.includes('--one'))process.exit(0);
 console.log('Link Trac3Cape');
 run(['cc',...flags,...names.map(x=>path.join(objects,x.replace(/\.m$/,'.o'))),'-L',path.join(sdk,'usr','lib'),'-framework','UIKit','-framework','Foundation','-framework','CoreFoundation','-framework','CoreGraphics','-framework','WebKit','-framework','QuartzCore','-lz','-lobjc','-lc','-Wl,-rpath,@executable_path/Frameworks','-Wl,-headerpad,0x1000','-o',path.join(app,'Trac3Cape')]);
 for(const name of fs.readdirSync(path.join(root,'src'))){if(name.endsWith('.lproj')||name==='RecipePacks'||name==='Info.plist'||name.endsWith('.png')||name==='respring.html'||name.endsWith('.json')){fs.cpSync(path.join(root,'src',name),path.join(app,name),{recursive:true});}}
-fs.copyFileSync(path.join(root,'vendor','kamui','LICENSE'),path.join(app,'KAMUI-LICENSE.txt'));
+fs.copyFileSync(path.join(root,'Resources','KAMUI-LICENSE.txt'),path.join(app,'KAMUI-LICENSE.txt'));
 fs.copyFileSync(path.join(root,'UPSTREAM.json'),path.join(app,'KAMUI-UPSTREAM.json'));
 console.log(`Built native app: ${app}`);

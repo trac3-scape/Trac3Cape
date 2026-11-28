@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "name": "Action Button — флаг",
+  "name": "Action Button Flag",
   "module": "gestalt",
   "recipeID": "action-button",
-  "warning": "Требует физической кнопки и поддержки устройства."
+  "warning": "Requires the physical button and device support."
 }

@@ -1,15 +1,15 @@
-# Страница установки в локальной сети
+# Trac3Cape download site
 
-Адрес текущего компьютера: `http://192.168.3.66:8080/`. iPhone и компьютер должны находиться в одной сети; компьютер должен оставаться включённым. Если Wi-Fi изолирует клиентов или брандмауэр блокирует Node.js, с телефона страница может быть недоступна.
+The static site lives in `site/index.html` and is populated by `tools/site.cjs`.
 
-Запуск из папки Trac3Cape:
+The site exposes the unsigned arm64 IPA, source archive, recipe archive, SHA-256, signing notice, compatibility notes, and build number. It does not claim that a successful write enables unsupported hardware features.
 
-```powershell
-node tools/download-server.cjs 8080 192.168.3.66
+Build the site metadata with:
+
+```text
+node tools/site.cjs
+node tests/verify-site.cjs
 ```
 
-При изменении адреса компьютера замените последний аргумент. Страница и данные о файле обновляются без пересборки приложения. Сервер публикует только страницу, значок и три готовых архива; служебные файлы и журналы недоступны. Скачивание поддерживает возобновление через HTTP Range.
+The GitHub Actions workflow publishes the same artifacts as workflow artifacts and release assets. Use the supported runner label `macos-14`; `macos-14-arm64-us-xl` is not a valid GitHub-hosted runner label.
 
-Страница позволяет скачать IPA, комплект рецептов и исходники. Текущая IPA не подписана для устройства. Нажатие «Скачать IPA» сохраняет файл; затем нужны подпись и установка выбранным способом с сохранением разрешённого App Group. Прямая установка через Safari требует подходящей подписанной IPA и HTTPS. Такие подпись и сертификат HTTPS в проекте отсутствуют, поэтому сайт не показывает неработающую кнопку OTA-установки.
-
-Проверка сервера: `node tests/verify-site.cjs`. Информация о запущенном процессе и адресе записывается в `output/download-server-lan.json`.

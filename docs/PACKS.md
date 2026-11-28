@@ -1,39 +1,54 @@
-# Пакеты Trac3Cape v1
+# Trac3Cape Recipe Packs
 
-## Встроенные рецепты v2 (сборка 102)
+## Built-in recipes
 
-В приложение включены 16 пакетов из `src/RecipePacks/`; общий архив — `output/Trac3Cape-recipe-packs.zip`. Формат: `{"schemaVersion":2,"name":"Пробуждение касанием","module":"lockscreen","recipeID":"tap-wake"}`. ID должен существовать во встроенном каталоге `src/recipes.json`; импорт произвольного исполняемого кода или неизвестного рецепта не поддерживается.
+The app ships with 16 device-adaptive recipes from `src/RecipePacks/`. The generated archive is `output/Trac3Cape-recipe-packs.zip`.
 
-При предварительной проверке читается настоящий MobileGestalt, сохраняются остальные ключи и рассчитываются SHA-256 текущего файла и замены. Перед применением доступ и исходник проверяются повторно. Предупреждение означает, что эффект на устройстве не подтверждён; успешная запись не равна работающей аппаратной функции.
+A pack contains a schema version, display name, module ID, recipe ID, and warning:
 
-Экспорт из списка рецептов создаёт обычный пакет v1, привязанный к текущей модели и сборке. Переключение рецепта в списке сохраняет флаги сразу. Выключение восстанавливает ключи из оригинала, а Full Boot откатывает все сохранённые изменения по журналам.
+```json
+{
+  "schemaVersion": 2,
+  "name": "Tap to Wake",
+  "module": "lockscreen",
+  "recipeID": "tap-wake",
+  "warning": "Requires a compatible touch controller."
+}
+```
 
-Пакет — JSON с заменами существующих файлов. Все операции предварительно проверяются; перед первой записью сохраняются исходники и receipt.json. Применение повторно проверяет SHA-256 непосредственно перед записью. После каждого изменения файл читается обратно и сравнивается с данными пакета. При ошибке выполняется откат уже затронутых файлов.
+The recipe ID must exist in `src/recipes.json`. Packs do not contain arbitrary executable code.
+
+## Safety model
+
+Before applying a recipe, Trac3Cape reads the live MobileGestalt file, preserves unrelated keys, and calculates SHA-256 values for the source and replacement. Access and source data are checked again immediately before writing. Every write is read back and compared with the requested values.
+
+Warnings mean that the effect has not been proven on the current device. A successful write is not proof of hardware support.
+
+## Custom v1 packages
+
+A custom package targets existing files and must include exact device and build constraints when needed:
 
 ```json
 {
   "schemaVersion": 1,
-  "name": "Название темы",
+  "name": "Package name",
   "module": "passtheme",
   "models": ["iPhone14,7"],
-  "builds": ["ТОЧНАЯ-СБОРКА-ИЗ-ДИАГНОСТИКИ"],
+  "builds": ["24B115"],
   "operations": [
     {
       "container": "/var/mobile/Containers/Data/Application/UUID",
-      "path": "Library/путь-к-существующему-файлу",
-      "expectedSHA256": "64-символа-sha256-исходного-файла",
-      "dataBase64": "BASE64-ДАННЫХ-ЗАМЕНЫ"
+      "path": "Library/existing-file",
+      "expectedSHA256": "64-character SHA-256",
+      "dataBase64": "BASE64_REPLACEMENT"
     }
   ]
 }
 ```
 
-Это схема, а не готовый совместимый пакет. Значения UUID, путь, точная сборка, SHA-256 и данные замены должны быть получены из реального доступного контейнера. Для создания пакета используйте браузер файлов → редактор → «Пакет».
+The file, container, build, SHA-256, and replacement bytes must come from a real accessible target. Absolute paths, `..`, duplicate targets, symlink escapes, and missing hashes are rejected.
 
-`module` — ID из `src/modules.json`. `models` и `builds` необязательны; при наличии они должны совпасть с результатом sysctl на устройстве. SHA-256 обязателен для каждого файла. `container` — непосредственный контейнер внутри одной из шести категорий MCM; `@self` допускается для собственного контейнера приложения. Абсолютный `path`, переходы `..`, повторная цель и выход через вложенную символическую ссылку отвергаются.
+Limits: 32 operations, 8 MB per file, 20 MB of replacements, 20 MB of backups, and 30 MB per imported JSON.
 
-Лимиты: 32 операции, 8 МБ на файл, 20 МБ замен и 20 МБ исходников. Импортируемый JSON — до 30 МБ.
+Original files and receipts are stored under `Documents/Backups/<UUID>/`. The original MobileGestalt copy is stored separately as `Documents/OriginalGestalt.plist`.
 
-При ручном восстановлении текущее содержимое должно совпасть с исходником или результатом применения. Если файл впоследствии изменён другим приложением, восстановление сообщает о конфликте и не перезаписывает его. Незавершённое применение отмечается в разделе копий; автоматический откат после аварийного завершения не обещается.
-
-Журнал и исходники находятся в `Documents/Backups/<UUID>/`. Оригинальный MobileGestalt отдельно хранится в `Documents/OriginalGestalt.plist`.

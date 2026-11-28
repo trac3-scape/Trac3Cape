@@ -1,7 +1,7 @@
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
 const root=path.resolve(__dirname,'..');const project=path.join(root,'VezdTW.xcodeproj');fs.mkdirSync(project,{recursive:true});
 const resources=path.join(root,'Resources');fs.mkdirSync(resources,{recursive:true});
-fs.copyFileSync(path.join(root,'vendor','kamui','LICENSE'),path.join(resources,'KAMUI-LICENSE.txt'));fs.copyFileSync(path.join(root,'UPSTREAM.json'),path.join(resources,'KAMUI-UPSTREAM.json'));
+fs.copyFileSync(path.join(root,'UPSTREAM.json'),path.join(resources,'KAMUI-UPSTREAM.json'));
 const id=key=>crypto.createHash('sha256').update('Trac3Cape:'+key).digest('hex').slice(0,24).toUpperCase();
 const q=x=>JSON.stringify(x);const entries=[];
 const object=(key,type,fields)=>{entries.push(`${id(key)} = { isa = ${type}; ${fields} };`);return id(key);};

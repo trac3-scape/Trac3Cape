@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "name": "ResearchFuse — экспериментальный флаг",
+  "name": "ResearchFuse Experimental Flag",
   "module": "gestalt",
   "recipeID": "research",
-  "warning": "Меняет идентификацию устройства для системных сервисов."
+  "warning": "Changes device identification for system services."
 }

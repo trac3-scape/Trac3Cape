@@ -6,7 +6,7 @@ if(!fs.existsSync(path.join(app,'Trac3Cape')))throw new Error('Build Trac3Cape b
 fs.copyFileSync(path.join(root,'VezdTW.entitlements'),path.join(output,'Trac3Cape.entitlements'));
 const ipa=path.join(output,'Trac3Cape-1.0.0.ipa');
 zip(walk(app,'Payload/Trac3Cape.app'),ipa);
-const files=['src','vendor','tools','tests','docs','Resources','site','VezdTW.xcodeproj','.github'].filter(x=>fs.existsSync(path.join(root,x))).flatMap(x=>walk(path.join(root,x),`Trac3Cape/${x}`));
+const files=['src','tools','tests','docs','Resources','site','VezdTW.xcodeproj','.github'].filter(x=>fs.existsSync(path.join(root,x))).flatMap(x=>walk(path.join(root,x),`Trac3Cape/${x}`));
 for(const name of ['README.md','UPSTREAM.json','VezdTW.entitlements','build.sh','.gitignore'])if(fs.existsSync(path.join(root,name)))files.push({name:`Trac3Cape/${name}`,path:path.join(root,name),executable:name.endsWith('.sh')});
 const source=path.join(output,'Trac3Cape-1.0.0-source.zip');zip(files,source);
 const artifacts=[ipa,source,path.join(output,'Trac3Cape-recipe-packs.zip')].map(file=>({name:path.basename(file),bytes:fs.statSync(file).size,sha256:crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex')}));

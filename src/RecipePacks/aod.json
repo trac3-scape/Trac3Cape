@@ -3,5 +3,5 @@
   "name": "Always-On Display",
   "module": "lockscreen",
   "recipeID": "aod",
-  "warning": "Флаг не добавляет аппаратную поддержку Always-On."
+  "warning": "This flag does not add hardware support for Always-On Display."
 }

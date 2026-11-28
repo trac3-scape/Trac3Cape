@@ -1,51 +1,38 @@
 # Trac3Cape
 
-Нативное IPA-приложение для iPhone: UIKit, красный OLED-интерфейс, непрозрачные панели и классическое оформление. Минимальная версия iOS — 16.0. Включён реальный MCM-движок [KAMUI](https://github.com/murk-sus/kamui-escape), зафиксированный в `UPSTREAM.json`; исходная MIT License сохранена.
+Native unsigned arm64 IPA for iPhone customization and exploit research. Trac3Cape uses UIKit, an opaque dark OLED-style interface, and an integrated MobileGestalt/MCM engine based on the KAMUI implementation.
 
-Собранный файл: `output/Trac3Cape-1.0.0.ipa`. Исходники для переноса: `output/Trac3Cape-1.0.0-source.zip`.
+## What is included
 
-**Текущая сборка — 104.** Первый экран — статичное меню без проверки подписи, App Groups и MCM. Вкладка «Проверка» запускает анализ только кнопкой; вкладка «Журнал» показывает TXT текущих и предыдущих запусков. Журнал создаётся C-конструктором до main и записывает время, этапы, исключения и перехваченные сигналы. Подробности и ограничения — в `docs/BUILD104.md`.
+- MobileGestalt read, preset editing, verified writes, backups, restore, and rollback.
+- CacheExtra editor with typed values and persistent writes.
+- Dynamic Island flag and `ArtworkDeviceSubType` editing.
+- PosterBoard `.tendies`/ZIP import, descriptor installation, wallpaper catalog, and reset.
+- MCM browser for app data, app groups, system groups, system data, plugins, and daemon containers.
+- Verified recipe packs with device/model/build checks and SHA-256 validation.
+- Tweak Builder for creating a validated package from an edited file.
+- Device information, signing diagnostics, launch journal, crash signal logging, Full Boot, and Respring.
 
-## Что реализовано
+The catalog contains 19 modules and 16 built-in recipes. A catalog entry describes a supported workflow; it is not a promise that an unsupported iPhone will gain missing hardware features. Each system change must be validated on the target device.
 
-- MobileGestalt: чтение, пресеты, редактирование, сохранение с проверкой, исходная резервная копия и восстановление.
-- CacheExtra: типизированный редактор ключей и значений.
-- Dynamic Island: редактирование программных флагов и ArtworkDeviceSubType из KAMUI. Изменение флага не подтверждает наличие аппаратной функции.
-- PosterBoard: импорт `.tendies`/ZIP, установка дескрипторов, открытие PosterBoard и каталог обоев из исходника KAMUI.
-- Браузер шести категорий MCM-контейнеров: просмотр, импорт, экспорт, удаление, редактирование текста, JSON и XML/binary plist с сохранением исходного формата plist.
-- Пакеты Trac3Cape: ограничения модели/сборки, SHA-256 исходников, предварительная проверка, резервные копии, запись с повторным чтением, журнал и откат при ошибке.
-- Tweak Builder: создание пакета из отредактированного файла и выбор категории.
-- Настройки: реальная проверка чтения/записи MobileGestalt и доступа к PosterBoard; анализ ошибок, сведения о подписи и экспорт журнала.
+## Compatibility
 
-В каталоге 19 модулей. **PassTheme, оформление SpringBoard, Dock, папок, иконок, badges, LockScreen, Control Center, Display, шрифтов и звуков представлены категориями для совместимых пакетов. Готовые рабочие рецепты этих системных изменений не предоставлены и не включены.** Их наличие в каталоге не является доказательством возможности изменения соответствующих элементов iOS. Встроенный движок проверяет реальный доступ и соответствие исходников; визуальный эффект проверяется на устройстве отдельно.
+- Supported target range: iOS 16.0 through iOS 27.3.
+- Architecture: arm64.
+- The release IPA is unsigned. Install it only after signing it with a certificate and provisioning profile valid for your device.
+- MobileGestalt/MCM access, private APIs, exploit routes, and system tweaks require a compatible device environment and cannot be proven by a Windows build alone.
 
-## Подпись и установка
+## Build
 
-IPA собрана для arm64. Действительные сертификат Apple и provisioning profile не были предоставлены; перед установкой нужна подпись для вашего устройства.
+The GitHub Actions workflow uses the supported GitHub-hosted runner label `macos-14`. Do not use `macos-14-arm64-us-xl`; that configuration is not supported by GitHub-hosted Actions.
 
-Для интерфейса App Groups и get-task-allow необязательны. `VezdTW.entitlements` содержит пустой словарь. Менеджер читает фактические entitlements установленного процесса и принимает любую конкретную группу, прошедшую проверку записи. Если подходящих групп нет, используется Documents. Для системных операций действует консервативная проверка get-task-allow; право записи в системный контейнер проверяется отдельно.
-
-При использовании Xcode откройте `VezdTW.xcodeproj` и выберите свою Team. Дополнительные разрешённые App Groups можно добавить через Signing & Capabilities. Для отдельного установщика скачайте IPA с сайта и импортируйте файл в установщик для подписи и установки.
-
-После установки откройте **Настройки → Запустить проверку**. Статус «Работает» выставляется после чтения контейнера, разбора MobileGestalt, записи уникального тестового файла, `fsync`, повторного чтения, сравнения данных, удаления маркера и проверки восстановления рабочей папки. Реальные данные MobileGestalt во время диагностики не изменяются. Для PosterBoard показан отдельный результат. Сохранённый результат предыдущего запуска не используется как подтверждение текущего доступа.
-
-В сборке 104 полностью отсутствуют автоматические проверки, включая чтение подписи и App Groups из строк меню. Анализ работает кнопкой во вкладке «Проверка»: профиль, разрешённые сертификаты, права процесса, рабочая папка, динамические MCM-функции, CacheExtra, пробная системная запись и ключи рецептов. Без get-task-allow приватные действия пропускаются. TXT находятся в «Файлы → Trac3Cape → Trac3Cape-logs»; там остаётся последний этап при неперехватываемом завершении процесса, если код успел запуститься.
-
-Full Boot восстанавливает сохранённые изменения в обратном порядке, включая удалённые файлы и PosterBoard. Откат и Respring — отдельные действия. Резервные копии остаются доступными; копии от другой сборки iOS автоматически не применяются. Операции старых версий без сохранённых оригиналов восстановить невозможно.
-
-## Сборка
-
-Готовая IPA уже находится в `output/`. Доступны два способа пересборки.
-
-На macOS: откройте `VezdTW.xcodeproj` и собирайте схему `Trac3Cape`. Xcode-проект создан без внешних пакетных зависимостей.
-
-На Linux/WSL с clang, lld, Node.js и iOS SDK:
+On macOS, open `VezdTW.xcodeproj` and build the `Trac3Cape` scheme. On Linux/WSL with clang, lld, Node.js, and an iOS SDK:
 
 ```bash
 SDK=/opt/theos/sdks/iPhoneOS14.5.sdk bash build.sh
 ```
 
-На этой Windows-машине сборка выполнена Zig 0.15.2 и iPhoneOS14.5 SDK. Загрузчики и сведения о зависимостях находятся в `tools/` и `.toolchain/`. Компилятор из доверенного релиза `oven-sh/zig`, SHA-256 загрузок записаны. `.toolchain` не включена в ZIP исходников.
+The reproducible toolchain path is:
 
 ```text
 node tools/bootstrap.cjs
@@ -56,4 +43,20 @@ node tools/package.cjs
 node tests/verify-artifacts.cjs
 ```
 
-Формат пакетов описан в `docs/PACKS.md`, состояние проверок — в `docs/STATUS.md`, проверки на устройстве — в `docs/ON_DEVICE.md`.
+The local outputs are written to `output/`:
+
+- `Trac3Cape-1.0.0.ipa`
+- `Trac3Cape-1.0.0-source.zip`
+- `Trac3Cape-recipe-packs.zip`
+
+## Installation and testing
+
+Sign the IPA with a device-valid profile, install it, then run the manual diagnostics screen before changing anything. Diagnostics verify the current device, entitlements, working container, MobileGestalt read/write behavior, PosterBoard access, and recipe keys. A successful write does not prove that a hardware feature exists or works on that device.
+
+Keep the original MobileGestalt backup and package receipts. Use Full Boot to restore saved changes in reverse order. Respring and Full Boot are separate actions.
+
+Detailed notes are in `docs/`, including the package format, on-device checks, build history, and current limitations.
+
+## License and attribution
+
+KAMUI-derived engine code is integrated into Trac3Cape and remains available under its MIT license. The upstream reference and commit are recorded in `UPSTREAM.json`. The `vendor/` directory is not compiled or packaged.

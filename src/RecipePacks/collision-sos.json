@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "name": "Обнаружение аварии — флаг",
+  "name": "Crash Detection Flag",
   "module": "gestalt",
   "recipeID": "collision-sos",
-  "warning": "Нельзя считать этот флаг подтверждением работы экстренного вызова."
+  "warning": "This flag is not proof that emergency calling works."
 }

@@ -33,7 +33,7 @@ function createServer() {
       if (pathname === '/' || pathname === '/index.html') {
         const data = release();
         let html = fs.readFileSync(path.join(site, 'index.html'), 'utf8');
-        const values = {BUILD: data.build, VERSION: data.version, SIZE: (data.bytes / 1024).toFixed(0) + ' КБ', SHA256: data.sha256};
+        const values = {BUILD: data.build, VERSION: data.version, SIZE: (data.bytes / 1024).toFixed(0) + ' KB', SHA256: data.sha256};
         for (const [key, value] of Object.entries(values)) html = html.replaceAll('__' + key + '__', String(value).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])));
         send(200, html, 'text/html; charset=utf-8', {'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"});
         return;
@@ -59,7 +59,7 @@ function createServer() {
       res.writeHead(status, {...headers, 'Content-Type': name.endsWith('.zip') ? 'application/zip' : 'application/octet-stream', 'Content-Disposition': 'attachment; filename="' + name + '"', 'Content-Length': end - start + 1, 'Accept-Ranges': 'bytes', ...(status === 206 ? {'Content-Range': 'bytes ' + start + '-' + end + '/' + size} : {})});
       if (req.method === 'HEAD') { res.end(); return; }
       pipeline(fs.createReadStream(file, {start, end}), res, error => { if (error && !res.destroyed) res.destroy(error); });
-    } catch (error) { if (!res.headersSent) send(503, 'Файл временно недоступен.'); else res.destroy(error); }
+    } catch (error) { if (!res.headersSent) send(503, 'File temporarily unavailable.'); else res.destroy(error); }
   });
 }
 if (require.main === module) {

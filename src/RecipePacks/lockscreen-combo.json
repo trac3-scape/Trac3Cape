@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "name": "Экран блокировки: AOD + касание",
+  "name": "Lock Screen: AOD + Tap",
   "module": "themes",
   "recipeID": "lockscreen-combo",
-  "warning": "Комплект флагов; каждый аппаратный эффект проверяется отдельно."
+  "warning": "Each hardware effect must be validated separately."
 }

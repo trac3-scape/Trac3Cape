@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "name": "Apple Intelligence — флаг",
+  "name": "Apple Intelligence Flag",
   "module": "gestalt",
   "recipeID": "ai",
-  "warning": "Серверные проверки и память устройства могут блокировать AI. Возможны ошибки системных сервисов."
+  "warning": "Server checks and device memory may still block AI. System-service errors are possible."
 }

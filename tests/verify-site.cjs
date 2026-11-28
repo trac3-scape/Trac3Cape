@@ -10,7 +10,7 @@ const {createServer, release} = require('../tools/download-server.cjs');
   try {
     const page = await fetch(base), html = await page.text();
     assert.equal(page.status, 200); assert.match(page.headers.get('content-type'), /text\/html/);
-    assert(html.includes('Скачать IPA')); assert(html.includes('своём установщике')); assert(html.toLowerCase().includes('без отладочных прав системные изменения отключены')); assert(html.includes('Сборка 104')); assert(html.includes('?build=104')); assert(html.includes('TXT-журналы')); assert(!/__BUILD__|__VERSION__|__SIZE__|__SHA256__/.test(html));
+    assert(html.includes('Download IPA')); assert(html.includes('Sign it for your device')); assert(html.toLowerCase().includes('a successful flag write does not guarantee hardware support')); assert(html.includes('Build 104')); assert(html.includes('?build=104')); assert(html.includes('start manual diagnostics')); assert(!/__BUILD__|__VERSION__|__SIZE__|__SHA256__/.test(html));
     const meta = await (await fetch(base + '/health')).json();
     assert.equal(meta.build, '104'); assert.equal(meta.directInstallAvailable, false);
     const binary = Buffer.from(await (await fetch(base + '/' + meta.filename)).arrayBuffer());

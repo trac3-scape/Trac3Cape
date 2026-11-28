@@ -1,13 +1,21 @@
-# Состояние проекта
+# Project status
 
-Текущая сборка — 102: автоанализ, предупреждения у тумблеров, Respring и Full Boot на главной, 16 готовых рецептов и 16 встроенных пакетов. Все Objective-C компоненты компилируются и связываются на Windows в arm64-приложение. Проверка архивов сверяет их содержимое с текущими исходниками. Изменения и ограничения описаны в `BUILD102.md`; описание сборки 101 ниже относится к предыдущей версии.
+Trac3Cape currently includes:
 
-Нативные Objective-C файлы компилируются и связываются в arm64-приложение. IPA и ZIP исходников собираются локально. Структура IPA, ресурсы и Mach-O проверяются `tests/verify-artifacts.cjs`.
+- 19 catalog modules.
+- 16 device-adaptive recipe definitions and generated packs.
+- Manual diagnostics with device, signing, container, MobileGestalt, PosterBoard, and recipe checks.
+- Verified write, backup, receipt, rollback, Full Boot, and Respring flows.
+- arm64 IPA and source archive packaging.
+- Startup and launch-journal tests.
+- GitHub Actions packaging on the supported `macos-14` runner.
 
-Реальная эксплуатация MCM, подпись Apple, запуск на iPhone 14 / iOS 27.2, применение системных твиков и внешний вид на устройстве не проверены: доступа к телефону и provisioning profile нет. WSL на хосте возвращает `Wsl/E_ACCESSDENIED`, поэтому IPA собрана Windows-компилятором Zig.
+Not proven by local builds:
 
-KAMUI подключён из исходников, без имитации API. Проверка работоспособности выполняется на устройстве и не основана на предполагаемой совместимости номера версии iOS.
+- A signed installation on a specific iPhone.
+- MCM escape behavior on every iOS version.
+- Hardware features such as Always-On Display, Apple Pencil, Action Button, or Dynamic Island on unsupported devices.
+- Full system appearance packs for every SpringBoard or Lock Screen resource.
 
-Готовые рецепты PassTheme / SpringBoard / остальных системных тем отсутствуют. Реализованы их категории, импорт, предварительная проверка, транзакционное применение и восстановление совместимых пакетов. Полная работоспособность всех перечисленных системных оформлений не заявляется.
+The app reports device-specific compatibility and warnings at runtime. Do not treat a catalog entry or successful key write as a guarantee of the final visual or hardware effect.
 
-Сборка 101 подготовлена после сообщения о немедленном вылете: удалён KVC-вызов на прокси UIAppearance, запуск MCM отложен до действия пользователя, автопроверка выключена, добавлен журнал этапов запуска и обработчик необработанных исключений. Причина вылета не подтверждена crash report; полученный фрагмент содержит общую суточную телеметрию. Попытка перейти на LLVM LLD остановилась из-за `permission denied` при его запуске; эта IPA по-прежнему связана Zig.

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "name": "Отключить Parallax — флаг",
+  "name": "Disable Parallax Flag",
   "module": "display",
   "recipeID": "parallax-off",
-  "warning": "Ключ может не использоваться текущей сборкой iOS."
+  "warning": "The key may not be used by the current iOS build."
 }

@@ -1,27 +1,17 @@
-# Проверки на iPhone
+# On-device verification
 
-1. Подписать и установить IPA с разрешённым provisioning profile App Group.
-2. Открыть Настройки и запустить диагностику. Сверить модель, сборку, фактическую группу, результаты чтения/записи и восстановления.
-3. Экспортировать `Trac3Cape-diagnostics.json` и `Trac3Cape.log`; убедиться, что итог «Работает» соответствует успешным проверкам текущего запуска.
-4. Открыть MobileGestalt, экспортировать оригинальную копию. Сохранение исходного значения должно завершиться проверкой записи.
-5. В собственном тестовом контейнере открыть JSON или plist, изменить тестовое значение, создать пакет. Проверить его, применить и восстановить исходник через раздел копий.
-6. Повторное применение пакета к изменённому исходнику должно сообщить о несовпадении SHA-256.
-7. Импортировать известный совместимый `.tendies`, применить и проверить обнаружение обоев через PosterBoard.
-8. Перезапустить Trac3Cape с выключенной автопроверкой: статус должен быть «Не проверено», даже если сохранён старый отчёт.
+These checks require a signed IPA on a compatible iPhone. A Windows build or a valid archive does not prove device functionality.
 
-Эти проверки требуют реального устройства. Они не выполнены на текущем Windows-хосте.
+1. Install the IPA with a provisioning profile that grants the required App Group when available.
+2. Open Settings and run manual diagnostics. Confirm the model, iOS build, working group or Documents fallback, MobileGestalt read/write result, and restore result.
+3. Export the diagnostics report and launch log. The result must describe the current launch, not an old saved report.
+4. Open MobileGestalt and export the original backup. A verified backup must be created before changes.
+5. Use a test file in the app's own container to create and apply a package, then restore it from Backups.
+6. Reapply a package after changing its source and confirm that the SHA-256 check rejects the mismatch.
+7. Import a known compatible `.tendies` pack and confirm PosterBoard discovery after Respring.
+8. Relaunch with automatic checks disabled. The app should remain in the not-checked state until the user starts diagnostics.
 
-## Проверки сборки 102
+Full Boot restores saved file changes, removed files, PosterBoard state, and MobileGestalt in reverse order. Respring only restarts SpringBoard.
 
-1. Установить подписанную IPA на iOS 27.2. Убедиться, что главное окно появляется до проверки MCM, модель/сборка определяются автоматически, а отказ доступа не вызывает вылет.
-2. Открыть «Готовые рецепты»: возле каждого тумблера виден оранжевый значок предупреждения. При отсутствии доступа включение недоступно; аппаратные функции не помечены проверенными только по результату записи.
-3. На тестовом устройстве включить один рецепт, проверить файл, выключить рецепт и сверить восстановление исходных ключей, включая ключи, которые изначально отсутствовали.
-4. Проверить, что в общей вкладке «Пакеты» есть 16 встроенных рецептов. Экспортировать рецепт, импортировать его и проверить отказ пакета v1 после изменения SHA-256 исходника или смены модели/сборки.
-5. Применить два пакета к одному тестовому файлу, затем выполнить Full Boot: должен восстановиться самый ранний исходник. Повторный Full Boot не должен повторно менять уже восстановленные записи.
-6. Импортировать новый тестовый файл и удалить существующий файл через браузер. Full Boot должен удалить импортированный файл и вернуть удалённый. Служебные копии редактировать нельзя.
-7. На тестовых обоях импортировать .tendies, выполнить Full Boot и сверить прежнее состояние Library PosterBoard. Нельзя считать сброс всех дескрипторов восстановлением прежних обоев.
-8. Прервать процесс во время диагностики и открыть приложение: автоанализ MCM должен оставаться приостановленным до успешного ручного запуска. Повреждённый журнал или копия должны дать ошибку отката, а не сообщение об успехе.
-9. Проверить Respring на главной. Если метод не срабатывает, через 12 секунд интерфейс должен вернуться с сообщением о ручной перезагрузке.
-10. Проверить блокировку бинарного патча iPadOS на iOS 27.2 и отсутствие применения копий от другой сборки системы. После Full Boot ранее открытый редактор должен перечитать MobileGestalt.
+The launch journal writes TXT files to `Documents/Trac3Cape-logs/`. It can record stages, Objective-C exceptions, and supported signal context. SIGKILL, jetsam, watchdog termination, signing rejection, and a launch blocked before the native constructor cannot be intercepted from the app.
 
-При новом вылете нужны системный crash report и Trac3Cape.log: перехват Objective-C исключений не подтверждает отсутствие сигналов, watchdog-завершений или ошибок приватного ABI.

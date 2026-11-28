@@ -1,6 +1,7 @@
 .toolchain/
 build/
 output/
+vendor/
 site-browser/
 site-browser-mobile/
 .DS_Store
