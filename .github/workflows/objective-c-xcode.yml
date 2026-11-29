@@ -16,17 +16,27 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Show available schemes and simulators
-        run: |
-          xcodebuild -list -project VezdTW.xcodeproj
-          xcrun simctl list devices available
-
-      - name: Build
+      - name: Build for device
         run: |
           set -o pipefail
           xcodebuild build \
             -project VezdTW.xcodeproj \
             -scheme Trac3Cape \
-            -destination 'generic/platform=iOS Simulator' \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
             CODE_SIGNING_ALLOWED=NO \
-            CODE_SIGNING_REQUIRED=NO
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY=""
+
+      - name: Package IPA
+        run: |
+          mkdir Payload
+          cp -R build/Build/Products/Release-iphoneos/Trac3Cape.app Payload/
+          zip -r Trac3Cape.ipa Payload
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: Trac3Cape-ipa
+          path: Trac3Cape.ipa
