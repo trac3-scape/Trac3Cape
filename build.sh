@@ -11,9 +11,9 @@ fi
 [ -d "$SDK" ] || { echo "iOS SDK missing: $SDK" >&2; exit 1; }
 VT_APP="$VT_ROOT/build/Payload/Trac3Cape.app"
 mkdir -p "$VT_APP" "$VT_ROOT/output"
-VT_LINKER=()
-if [ "$(uname -s)" = "Linux" ]; then VT_LINKER=(-fuse-ld=lld); fi
-clang -target arm64-apple-ios16.0 -isysroot "$SDK" "${VT_LINKER[@]}" \
+VT_LINKER_FLAG=""
+if [ "$(uname -s)" = "Linux" ]; then VT_LINKER_FLAG="-fuse-ld=lld"; fi
+clang -target arm64-apple-ios16.0 -isysroot "$SDK" $VT_LINKER_FLAG \
     -fobjc-arc -fblocks -O2 -Wall -Wno-unused-parameter -Wno-deprecated-declarations \
     -framework UIKit -framework Foundation -framework CoreFoundation \
     -framework CoreGraphics -framework WebKit -framework QuartzCore \

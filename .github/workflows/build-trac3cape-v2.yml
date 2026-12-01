@@ -42,12 +42,19 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: Trac3Cape-${{ github.run_number }}
+          if-no-files-found: error
           path: |
             output/Trac3Cape-1.0.0.ipa
             output/Trac3Cape-1.0.0-source.zip
             output/Trac3Cape-recipe-packs.zip
             output/artifacts.json
             output/verification.json
+
+      - name: Publish IPA to workflow summary
+        run: |
+          echo "## Trac3Cape IPA" >> "$GITHUB_STEP_SUMMARY"
+          echo "IPA: \\`output/Trac3Cape-1.0.0.ipa\\`" >> "$GITHUB_STEP_SUMMARY"
+          shasum -a 256 output/Trac3Cape-1.0.0.ipa >> "$GITHUB_STEP_SUMMARY"
 
       - name: Publish GitHub Release assets
         env:
