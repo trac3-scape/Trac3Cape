@@ -296,7 +296,7 @@ static NSString *BQValueSummary(id v) {
                 [self presentViewController:a animated:YES completion:nil];
                 return;
             }
-            self.applyButton.enabled = YES;
+            self.applyButton.enabled = NO;
             self.mg = mg;
             NSData *loadedData = [NSPropertyListSerialization dataWithPropertyList:mg format:NSPropertyListBinaryFormat_v1_0 options:0 error:nil];
             self.loadedSnapshot = [NSPropertyListSerialization propertyListWithData:loadedData options:0 format:NULL error:nil];
@@ -395,7 +395,7 @@ static NSString *BQValueSummary(id v) {
 }
 
 - (void)presetChanged:(UISwitch *)sw {
-    if (sw.tag < 0 || sw.tag >= (NSInteger)self.presets.count) return;
+    if (sw.tag < 0 || sw.tag >= (NSInteger)self.presets.count || !self.mg || self.applying || VTRecoveryBusy()) return;
     NSDictionary *p = self.presets[sw.tag];
     if (![self isPresetAvailable:p] && sw.isOn) {
         sw.on = [self presetOn:p];
@@ -414,7 +414,7 @@ static NSString *BQValueSummary(id v) {
 - (void)markPendingChanges {
     self.changeGeneration++;
     self.hasPendingChanges = YES;
-    self.applyButton.enabled = !self.applying;
+    self.applyButton.enabled = self.mg != nil && !self.applying && !VTRecoveryBusy();
 }
 
 - (void)synchronizeCacheExtra {
@@ -748,7 +748,7 @@ static NSString *BQValueSummary(id v) {
 #pragma mark - Actions
 
 - (void)applyTweaks {
-    if (self.applying || VTRecoveryBusy()) return;
+    if (self.applying || VTRecoveryBusy() || !self.hasPendingChanges) return;
     if (!self.mg) {
         BQAlert(self, NSLocalizedString(@"MobileGestalt", nil),
                 NSLocalizedString(@"MobileGestalt is not loaded. The read failed; check the log and retry.", nil));

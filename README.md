@@ -1,6 +1,6 @@
 # Trac3Cape
 
-Native unsigned arm64 IPA for iPhone customization and exploit research. Trac3Cape uses UIKit, an opaque dark OLED-style interface, and an integrated MobileGestalt/MCM engine based on the KAMUI implementation.
+Native unsigned arm64 IPA for iPhone customization and exploit research. Trac3Cape uses UIKit, an opaque dark OLED-style interface, and an integrated MobileGestalt/MCM access engine with multiple device-aware strategies.
 
 ## What is included
 
@@ -59,4 +59,4 @@ Detailed notes are in `docs/`, including the package format, on-device checks, b
 
 ## License and attribution
 
-KAMUI-derived engine code is integrated into Trac3Cape and remains available under its MIT license. The upstream reference and commit are recorded in `UPSTREAM.json`. The `vendor/` directory is not compiled or packaged.
+Third-party notices and license text are included with the release. The upstream reference and commit are recorded in `UPSTREAM.json`. The `vendor/` directory is not compiled or packaged.

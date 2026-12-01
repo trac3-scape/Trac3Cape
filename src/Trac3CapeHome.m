@@ -16,7 +16,6 @@
 @property (nonatomic, strong) UITableView *tableView;
 @property (nonatomic, strong) UIButton *respringButton;
 @property (nonatomic, copy) NSArray<NSDictionary *> *methods;
-@property (nonatomic) BOOL automaticCheckStarted;
 @end
 
 static UITableViewCell *TCCell(UITableView *table, NSString *title, NSString *detail, NSString *icon, BOOL disclosure) {
@@ -38,10 +37,10 @@ static UITableViewCell *TCCell(UITableView *table, NSString *title, NSString *de
 
 static NSString *TCMethodName(NSString *identifier) {
     NSDictionary *names = @{
-        @"class13-traversal": @"KAMUI / class 13 traversal",
-        @"class7-app-group": @"KAMUI / class 7 App Group",
-        @"class13-direct": @"KAMUI / class 13 MobileGestalt",
-        @"class12-geod-traversal": @"KAMUI / class 12 geod traversal"
+        @"class13-traversal": @"Bad Query · class 13 traversal",
+        @"class7-app-group": @"App Group · class 7",
+        @"class13-direct": @"MobileGestalt · class 13 direct",
+        @"class12-geod-traversal": @"Geod · class 12 traversal"
     };
     return names[identifier] ?: identifier ?: @"Unknown";
 }
@@ -93,9 +92,7 @@ static NSString *TCMethodName(NSString *identifier) {
 
 - (void)viewDidAppear:(BOOL)animated {
     [super viewDidAppear:animated];
-    if (self.automaticCheckStarted) return;
-    self.automaticCheckStarted = YES;
-    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.2 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{ [VTDiagnostics.shared run]; });
+    [self refresh]; // A check only starts when the user explicitly selects it.
 }
 
 - (void)refresh {
@@ -126,12 +123,25 @@ static NSString *TCMethodName(NSString *identifier) {
 
 - (void)openTelegram { [UIApplication.sharedApplication openURL:[NSURL URLWithString:@"https://t.me/pvpgnida"] options:@{} completionHandler:nil]; }
 
+- (NSArray<NSDictionary *> *)availableMethods {
+    NSPredicate *predicate = [NSPredicate predicateWithBlock:^BOOL(NSDictionary *method, NSDictionary *_) {
+        return [method isKindOfClass:NSDictionary.class] && [method[@"available"] boolValue];
+    }];
+    return [self.methods filteredArrayUsingPredicate:predicate];
+}
+
 - (NSString *)methodSummary {
     VTDiagnostics *diagnostics = VTDiagnostics.shared;
     if (diagnostics.running) return diagnostics.phase ?: @"Detecting available methods...";
-    if (!self.methods.count) return diagnostics.report[@"escapeError"] ?: @"No working KAMUI method detected";
+    if (!diagnostics.report[@"checksCompleted"]) return @"Tap to run a manual access check";
+    if (!self.methods.count) return [diagnostics.report[@"escapeError"] length] ? diagnostics.report[@"escapeError"] : @"No method reached MobileGestalt";
     NSMutableArray *names = [NSMutableArray array];
-    for (NSDictionary *method in self.methods) [names addObject:TCMethodName(method[@"id"] ?: method[@"name"] ?: @"")];
+    for (NSDictionary *method in self.methods) {
+        NSString *identifier = method[@"id"] ?: method[@"name"] ?: @"";
+        NSString *state = [method[@"available"] boolValue] ? @"доступен" : @"недоступен";
+        NSString *reason = method[@"reason"] ?: @"";
+        [names addObject:[NSString stringWithFormat:@"%@ · %@\n%@", TCMethodName(identifier), state, reason]];
+    }
     return [names componentsJoinedByString:@"\n"];
 }
 
@@ -156,10 +166,12 @@ static NSString *TCMethodName(NSString *identifier) {
 }
 
 - (void)chooseMethod {
-    if (self.methods.count < 2) return;
+    NSArray<NSDictionary *> *available = [self availableMethods];
+    if (available.count < 2) return;
     UIAlertController *sheet = [UIAlertController alertControllerWithTitle:@"Choose engine" message:@"Select the working escape method for the next operation." preferredStyle:UIAlertControllerStyleActionSheet];
-    for (NSDictionary *method in self.methods) {
+    for (NSDictionary *method in available) {
         NSString *identifier = method[@"id"] ?: method[@"name"] ?: @"";
+        if (![method[@"available"] boolValue]) continue;
         [sheet addAction:[UIAlertAction actionWithTitle:TCMethodName(identifier) style:UIAlertActionStyleDefault handler:^(__unused UIAlertAction *action) { BQSetPreferredEscapeMethod(identifier); [VTDiagnostics.shared run]; }]];
     }
     [sheet addAction:[UIAlertAction actionWithTitle:@"Automatic" style:UIAlertActionStyleDefault handler:^(__unused UIAlertAction *action) { BQSetPreferredEscapeMethod(nil); [VTDiagnostics.shared run]; }]];
@@ -178,8 +190,9 @@ static NSString *TCMethodName(NSString *identifier) {
         if (index.row == 0) return TCCell(tableView, @"Telegram", @"Open @pvpgnida", @"paperplane.fill", NO);
         if (index.row == 1) return TCCell(tableView, @"Device", [NSString stringWithFormat:@"%@ (%@)", UIDevice.currentDevice.name, VTDeviceModel()], @"iphone", NO);
         if (index.row == 2) return TCCell(tableView, @"iOS", [NSString stringWithFormat:@"%@ / build %@ / supported range 16.0-27.3", UIDevice.currentDevice.systemVersion, VTOSBuild()], @"gearshape.2", NO);
-        UITableViewCell *cell = TCCell(tableView, @"Available exploits", [self methodSummary], @"checkmark.shield", self.methods.count > 1);
-        cell.textLabel.textColor = self.methods.count > 0 && [VTDiagnostics.shared.report[@"works"] boolValue] ? UIColor.systemGreenColor : VTAccent();
+        NSArray *available = [self availableMethods];
+        UITableViewCell *cell = TCCell(tableView, @"MobileGestalt access candidates", [self methodSummary], @"checkmark.shield", available.count > 1);
+        cell.textLabel.textColor = available.count > 0 && [VTDiagnostics.shared.report[@"works"] boolValue] ? UIColor.systemGreenColor : VTAccent();
         return cell;
     }
     if (index.section == 1) {
@@ -199,7 +212,7 @@ static NSString *TCMethodName(NSString *identifier) {
     [tableView deselectRowAtIndexPath:index animated:YES];
     if (index.section == 0) {
         if (index.row == 0) [self openTelegram];
-        else if (index.row == 3) self.methods.count > 1 ? [self chooseMethod] : [VTDiagnostics.shared run];
+        else if (index.row == 3) [self availableMethods].count > 1 ? [self chooseMethod] : [VTDiagnostics.shared run];
         return;
     }
     UIViewController *controller = nil;

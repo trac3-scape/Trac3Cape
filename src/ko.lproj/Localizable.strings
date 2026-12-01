@@ -37,7 +37,7 @@
 "MCM symlink escape" = "MCM 및 심볼릭 링크를 통한 샌드박스 우회";
 "Group name" = "그룹 이름";
 "This iPhone is provided specifically for testing.\nManaged by group: %@" = "이 iPhone은 테스트용으로 제공되었습니다.\n관리 그룹: %@";
-"Restart KAMUI to apply the language." = "언어를 적용하려면 KAMUI를 다시 시작하세요.";
+"Restart Trac3Cape to apply the language." = "언어를 적용하려면 Trac3Cape를 다시 시작하세요.";
 "Actions" = "작업";
 "Tweaks" = "트윅";
 "Advanced" = "고급";
@@ -205,7 +205,7 @@
 "Sets the US region and generative-model capability. Force-enabling on unsupported devices can break Face ID or system stability." = "미국 지역과 생성형 모델 기능을 설정합니다. 지원되지 않는 기기에서 강제로 활성화하면 Face ID 또는 시스템 안정성이 저하될 수 있습니다.";
 "Spoofs ProductType, HardwareModel and CPUModel so Apple Intelligence/Siri checks see a supported device. This can temporarily break Face ID and system stability. A backup is kept in OriginalGestalt.plist." = "ProductType, HardwareModel, CPUModel을 위조해 Apple Intelligence/Siri 검사가 지원 기기로 인식하게 합니다. Face ID와 시스템 안정성에 일시적인 문제가 생길 수 있습니다. 백업은 OriginalGestalt.plist에 저장됩니다.";
 "Tap a key to edit; swipe left to delete. Changes are written only when you tap Apply." = "키를 탭해 편집하고 왼쪽으로 스와이프해 삭제하세요. 적용을 눌러야 변경 사항이 기록됩니다.";
-"The banner is shown inside KAMUI only. Changing the system Settings banner requires MDM/supervision enrollment." = "배너는 KAMUI 안에서만 표시됩니다. 시스템 설정 배너를 바꾸려면 MDM 또는 감독 등록이 필요합니다.";
+"The banner is shown inside Trac3Cape only. Changing the system Settings banner requires MDM/supervision enrollment." = "배너는 Trac3Cape 안에서만 표시됩니다. 시스템 설정 배너를 바꾸려면 MDM 또는 감독 등록이 필요합니다.";
 "These tweaks can break features or softbrick the device if misused. Backup exists in Documents/OriginalGestalt.plist." = "잘못 사용하면 기능이 고장 나거나 기기가 부팅되지 않을 수 있습니다. 백업 위치: Documents/OriginalGestalt.plist.";
 "This label is shown in the app banner. It does not install an MDM enrollment or change iOS Settings." = "이 이름은 앱 배너에만 표시됩니다. MDM 등록을 설치하거나 iOS 설정을 바꾸지 않습니다.";
 "This restarts SpringBoard. Open apps will be closed." = "SpringBoard가 다시 시작되고 열려 있는 앱이 닫힙니다.";
@@ -224,13 +224,13 @@
 "123 / -1" = "123 / -1";
 "Collection — use a plist tool" = "컬렉션은 plist 도구로만 수정할 수 있습니다";
 "HTTP %ld" = "HTTP 코드 %ld";
-"KAMUI is MIT licensed and free for everyone. No allowlist, no tester group. Use only on devices you own or have permission to modify. UI inspired by mond. NeoSpring by neonmodder123/skadz108." = "KAMUI는 MIT 라이선스로 누구나 무료로 사용할 수 있습니다. 허용 목록이나 테스터 그룹은 없습니다. 본인 소유 또는 수정 권한이 있는 기기에서만 사용하세요. UI는 mond에서 영감을 받았습니다. NeoSpring은 neonmodder123/skadz108 제작입니다.";
+"Trac3Cape is MIT licensed and free for everyone. No allowlist, no tester group. Use only on devices you own or have permission to modify. UI inspired by mond. NeoSpring by neonmodder123/skadz108." = "Trac3Cape는 MIT 라이선스로 누구나 무료로 사용할 수 있습니다. 허용 목록이나 테스터 그룹은 없습니다. 본인 소유 또는 수정 권한이 있는 기기에서만 사용하세요. UI는 mond에서 영감을 받았습니다. NeoSpring은 neonmodder123/skadz108 제작입니다.";
 "Revert" = "되돌리기";
-"The banner is shown inside KAMUI only. Changing the system Settings banner requires MDM/supervision enrollment. The class-2 fallback is off by default because moving Library can make the sandbox terminate the app." = "배너는 KAMUI 안에서만 표시됩니다. iOS 설정 배너를 바꾸려면 MDM/감독 등록이 필요합니다. Library를 이동하면 시스템이 앱을 종료할 수 있어 Class-2 대체 경로는 기본적으로 꺼져 있습니다.";
+"The banner is shown inside Trac3Cape only. Changing the system Settings banner requires MDM/supervision enrollment. The class-2 fallback is off by default because moving Library can make the sandbox terminate the app." = "배너는 Trac3Cape 안에서만 표시됩니다. iOS 설정 배너를 바꾸려면 MDM/감독 등록이 필요합니다. Library를 이동하면 시스템이 앱을 종료할 수 있어 Class-2 대체 경로는 기본적으로 꺼져 있습니다.";
 "The selected file is empty." = "선택한 파일이 비어 있습니다.";
 "e.g. 2976" = "예: 2976";
 "write error" = "쓰기 오류";
-"%d descriptor(s) written.\n\n1. Open PosterBoard once so it discovers the new wallpapers.\n2. Close PosterBoard from the App Switcher.\n3. Return to KAMUI and tap Respring.\n4. After respring, touch and hold the Lock Screen, tap +, and select the wallpaper." = "설명자 %d개를 기록했습니다.\n\n1. 새 배경화면을 인식하도록 PosterBoard를 여세요.\n2. 앱 전환기에서 PosterBoard를 닫으세요.\n3. KAMUI로 돌아와 «SpringBoard 재시작»을 누르세요.\n4. 재시동 후 잠금 화면을 길게 누르고 «+»를 탭한 다음 배경화면을 선택하세요.";
+"%d descriptor(s) written.\n\n1. Open PosterBoard once so it discovers the new wallpapers.\n2. Close PosterBoard from the App Switcher.\n3. Return to Trac3Cape and tap Respring.\n4. After respring, touch and hold the Lock Screen, tap +, and select the wallpaper." = "설명자 %d개를 기록했습니다.\n\n1. 새 배경화면을 인식하도록 PosterBoard를 여세요.\n2. 앱 전환기에서 PosterBoard를 닫으세요.\n3. Trac3Cape로 돌아와 «SpringBoard 재시작»을 누르세요.\n4. 재시동 후 잠금 화면을 길게 누르고 «+»를 탭한 다음 배경화면을 선택하세요.";
 "temporary file write failed (%s)" = "임시 파일 쓰기 실패 (%s)";
 "escape to MobileGestalt failed (%lld)" = "MobileGestalt 접근 실패 (%lld)";
 "MobileGestalt plist missing or invalid" = "MobileGestalt plist가 없거나 올바르지 않습니다";

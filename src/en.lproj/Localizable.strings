@@ -90,7 +90,7 @@
 "Invalid boolean" = "Invalid boolean";
 "Invalid integer" = "Invalid integer";
 "Invalid key" = "Invalid key";
-"KAMUI is MIT licensed and free for everyone. No allowlist, no tester group. Use only on devices you own or have permission to modify. UI inspired by mond. NeoSpring by neonmodder123/skadz108." = "KAMUI is MIT licensed and free for everyone. No allowlist, no tester group. Use only on devices you own or have permission to modify. UI inspired by mond. NeoSpring by neonmodder123/skadz108.";
+"Trac3Cape is MIT licensed and free for everyone. No allowlist, no tester group. Use only on devices you own or have permission to modify. UI inspired by mond. NeoSpring by neonmodder123/skadz108." = "Trac3Cape is MIT licensed and free for everyone. No allowlist, no tester group. Use only on devices you own or have permission to modify. UI inspired by mond. NeoSpring by neonmodder123/skadz108.";
 "Key" = "Key";
 "Key must not be empty." = "Key must not be empty.";
 "Language" = "Language";
@@ -124,7 +124,7 @@
 "Resetting PosterBoard..." = "Resetting PosterBoard...";
 "Respring" = "Respring";
 "Respring?" = "Respring?";
-"Restart KAMUI to apply the language." = "Restart KAMUI to apply the language.";
+"Restart Trac3Cape to apply the language." = "Restart Trac3Cape to apply the language.";
 "Restart SpringBoard to apply wallpaper changes." = "Restart SpringBoard to apply wallpaper changes.";
 "Restart SpringBoard." = "Restart SpringBoard.";
 "Restore OriginalGestalt.plist and overwrite the live cache." = "Restore OriginalGestalt.plist and overwrite the live cache.";
@@ -162,7 +162,7 @@
 "Tap to Wake" = "Tap to Wake";
 "Target" = "Target";
 "Test Device" = "Test Device";
-"The banner is shown inside KAMUI only. Changing the system Settings banner requires MDM/supervision enrollment. The class-2 fallback is off by default because moving Library can make the sandbox terminate the app." = "The banner is shown inside KAMUI only. Changing the system Settings banner requires MDM/supervision enrollment. The class-2 fallback is off by default because moving Library can make the sandbox terminate the app.";
+"The banner is shown inside Trac3Cape only. Changing the system Settings banner requires MDM/supervision enrollment. The class-2 fallback is off by default because moving Library can make the sandbox terminate the app." = "The banner is shown inside Trac3Cape only. Changing the system Settings banner requires MDM/supervision enrollment. The class-2 fallback is off by default because moving Library can make the sandbox terminate the app.";
 "These tweaks can break features or softbrick the device if misused. Backup exists in Documents/OriginalGestalt.plist." = "These tweaks can break features or softbrick the device if misused. Backup exists in Documents/OriginalGestalt.plist.";
 "This iPhone is provided specifically for testing.\nManaged by group: %@" = "This iPhone is provided specifically for testing.\nManaged by group: %@";
 "This label is shown in the app banner. It does not install an MDM enrollment or change iOS Settings." = "This label is shown in the app banner. It does not install an MDM enrollment or change iOS Settings.";
@@ -227,7 +227,7 @@
 "none — App Group needed for class-7" = "none — App Group needed for class-7";
 "No App Group entitlement was found. Re-sign with a profile that includes an App Group; the class-7 route needs it on iOS 26 and 27.2." = "No App Group entitlement was found. Re-sign with a profile that includes an App Group; the class-7 route needs it on iOS 26 and 27.2.";
 "Not loaded yet." = "Not loaded yet.";
-"%d descriptor(s) written.\n\n1. Open PosterBoard once so it discovers the new wallpapers.\n2. Close PosterBoard from the App Switcher.\n3. Return to KAMUI and tap Respring.\n4. After respring, touch and hold the Lock Screen, tap +, and select the wallpaper." = "%d descriptor(s) written.\n\n1. Open PosterBoard once so it discovers the new wallpapers.\n2. Close PosterBoard from the App Switcher.\n3. Return to KAMUI and tap Respring.\n4. After respring, touch and hold the Lock Screen, tap +, and select the wallpaper.";
+"%d descriptor(s) written.\n\n1. Open PosterBoard once so it discovers the new wallpapers.\n2. Close PosterBoard from the App Switcher.\n3. Return to Trac3Cape and tap Respring.\n4. After respring, touch and hold the Lock Screen, tap +, and select the wallpaper." = "%d descriptor(s) written.\n\n1. Open PosterBoard once so it discovers the new wallpapers.\n2. Close PosterBoard from the App Switcher.\n3. Return to Trac3Cape and tap Respring.\n4. After respring, touch and hold the Lock Screen, tap +, and select the wallpaper.";
 "temporary file write failed (%s)" = "temporary file write failed (%s)";
 "escape to MobileGestalt failed (%lld)" = "escape to MobileGestalt failed (%lld)";
 "MobileGestalt plist missing or invalid" = "MobileGestalt plist missing or invalid";
@@ -236,7 +236,7 @@
 "post-write verification failed" = "post-write verification failed";
 "backup not found" = "backup not found";
 "Later" = "Later";
-"The banner is shown inside KAMUI only. Changing the system Settings banner requires MDM/supervision enrollment." = "The banner is shown inside KAMUI only. Changing the system Settings banner requires MDM/supervision enrollment.";
+"The banner is shown inside Trac3Cape only. Changing the system Settings banner requires MDM/supervision enrollment." = "The banner is shown inside Trac3Cape only. Changing the system Settings banner requires MDM/supervision enrollment.";
 "in-place write refused because the original file is unavailable" = "in-place write refused because the original file is unavailable";
 "in-place open failed (%s)" = "in-place open failed (%s)";
 "in-place write failed (%s)" = "in-place write failed (%s)";

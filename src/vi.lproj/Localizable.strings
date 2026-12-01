@@ -37,7 +37,7 @@
 "MCM symlink escape" = "Vượt sandbox bằng MCM và symlink";
 "Group name" = "Tên nhóm";
 "This iPhone is provided specifically for testing.\nManaged by group: %@" = "iPhone này được cung cấp riêng cho mục đích thử nghiệm.\nĐược quản lý bởi nhóm: %@";
-"Restart KAMUI to apply the language." = "Khởi động lại KAMUI để áp dụng ngôn ngữ.";
+"Restart Trac3Cape to apply the language." = "Khởi động lại Trac3Cape để áp dụng ngôn ngữ.";
 "Actions" = "Thao tác";
 "Tweaks" = "Tinh chỉnh";
 "Advanced" = "Nâng cao";
@@ -205,7 +205,7 @@
 "Sets the US region and generative-model capability. Force-enabling on unsupported devices can break Face ID or system stability." = "Đặt khu vực Hoa Kỳ và khả năng dùng mô hình tạo sinh. Ép bật trên thiết bị không hỗ trợ có thể làm lỗi Face ID hoặc hệ thống.";
 "Spoofs ProductType, HardwareModel and CPUModel so Apple Intelligence/Siri checks see a supported device. This can temporarily break Face ID and system stability. A backup is kept in OriginalGestalt.plist." = "Giả lập ProductType, HardwareModel và CPUModel để Apple Intelligence/Siri nhận diện thiết bị được hỗ trợ. Face ID và hệ thống có thể tạm thời lỗi. Bản sao được lưu trong OriginalGestalt.plist.";
 "Tap a key to edit; swipe left to delete. Changes are written only when you tap Apply." = "Chạm vào khóa để sửa, vuốt sang trái để xóa. Thay đổi chỉ được ghi khi nhấn Áp dụng.";
-"The banner is shown inside KAMUI only. Changing the system Settings banner requires MDM/supervision enrollment." = "Biểu ngữ chỉ hiển thị trong KAMUI. Đổi biểu ngữ Cài đặt hệ thống cần đăng ký MDM hoặc giám sát.";
+"The banner is shown inside Trac3Cape only. Changing the system Settings banner requires MDM/supervision enrollment." = "Biểu ngữ chỉ hiển thị trong Trac3Cape. Đổi biểu ngữ Cài đặt hệ thống cần đăng ký MDM hoặc giám sát.";
 "These tweaks can break features or softbrick the device if misused. Backup exists in Documents/OriginalGestalt.plist." = "Dùng sai có thể làm hỏng tính năng hoặc khiến thiết bị không khởi động. Bản sao lưu ở Documents/OriginalGestalt.plist.";
 "This label is shown in the app banner. It does not install an MDM enrollment or change iOS Settings." = "Nhãn này chỉ hiển thị trong biểu ngữ ứng dụng. Nó không cài đăng ký MDM hay đổi Cài đặt iOS.";
 "This restarts SpringBoard. Open apps will be closed." = "Thao tác này khởi động lại SpringBoard và đóng các ứng dụng đang mở.";
@@ -224,13 +224,13 @@
 "123 / -1" = "123 / -1";
 "Collection — use a plist tool" = "Chỉ có thể sửa bộ sưu tập bằng công cụ plist";
 "HTTP %ld" = "Mã HTTP %ld";
-"KAMUI is MIT licensed and free for everyone. No allowlist, no tester group. Use only on devices you own or have permission to modify. UI inspired by mond. NeoSpring by neonmodder123/skadz108." = "KAMUI miễn phí theo giấy phép MIT. Không có danh sách cho phép hay nhóm thử nghiệm. Chỉ dùng trên thiết bị của bạn hoặc khi được chủ sở hữu cho phép. Giao diện lấy cảm hứng từ mond. NeoSpring của neonmodder123/skadz108.";
+"Trac3Cape is MIT licensed and free for everyone. No allowlist, no tester group. Use only on devices you own or have permission to modify. UI inspired by mond. NeoSpring by neonmodder123/skadz108." = "Trac3Cape miễn phí theo giấy phép MIT. Không có danh sách cho phép hay nhóm thử nghiệm. Chỉ dùng trên thiết bị của bạn hoặc khi được chủ sở hữu cho phép. Giao diện lấy cảm hứng từ mond. NeoSpring của neonmodder123/skadz108.";
 "Revert" = "Hoàn tác";
-"The banner is shown inside KAMUI only. Changing the system Settings banner requires MDM/supervision enrollment. The class-2 fallback is off by default because moving Library can make the sandbox terminate the app." = "Biểu ngữ chỉ hiển thị trong KAMUI. Đổi biểu ngữ Cài đặt iOS cần đăng ký MDM/giám sát. Phương án Class-2 mặc định tắt vì di chuyển Library có thể khiến hệ thống kết thúc ứng dụng.";
+"The banner is shown inside Trac3Cape only. Changing the system Settings banner requires MDM/supervision enrollment. The class-2 fallback is off by default because moving Library can make the sandbox terminate the app." = "Biểu ngữ chỉ hiển thị trong Trac3Cape. Đổi biểu ngữ Cài đặt iOS cần đăng ký MDM/giám sát. Phương án Class-2 mặc định tắt vì di chuyển Library có thể khiến hệ thống kết thúc ứng dụng.";
 "The selected file is empty." = "Tệp đã chọn trống.";
 "e.g. 2976" = "ví dụ: 2976";
 "write error" = "lỗi ghi";
-"%d descriptor(s) written.\n\n1. Open PosterBoard once so it discovers the new wallpapers.\n2. Close PosterBoard from the App Switcher.\n3. Return to KAMUI and tap Respring.\n4. After respring, touch and hold the Lock Screen, tap +, and select the wallpaper." = "Đã ghi %d mô tả.\n\n1. Mở PosterBoard để nhận hình nền mới.\n2. Đóng PosterBoard từ Bộ chuyển đổi ứng dụng.\n3. Quay lại KAMUI và nhấn «Khởi động lại SpringBoard».\n4. Sau khi khởi động lại, nhấn giữ Màn hình khóa, chạm «+» rồi chọn hình nền.";
+"%d descriptor(s) written.\n\n1. Open PosterBoard once so it discovers the new wallpapers.\n2. Close PosterBoard from the App Switcher.\n3. Return to Trac3Cape and tap Respring.\n4. After respring, touch and hold the Lock Screen, tap +, and select the wallpaper." = "Đã ghi %d mô tả.\n\n1. Mở PosterBoard để nhận hình nền mới.\n2. Đóng PosterBoard từ Bộ chuyển đổi ứng dụng.\n3. Quay lại Trac3Cape và nhấn «Khởi động lại SpringBoard».\n4. Sau khi khởi động lại, nhấn giữ Màn hình khóa, chạm «+» rồi chọn hình nền.";
 "temporary file write failed (%s)" = "không thể ghi tệp tạm (%s)";
 "escape to MobileGestalt failed (%lld)" = "không thể truy cập MobileGestalt (%lld)";
 "MobileGestalt plist missing or invalid" = "Thiếu hoặc tệp MobileGestalt plist không hợp lệ";

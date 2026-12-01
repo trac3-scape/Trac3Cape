@@ -23,6 +23,6 @@ cp "$VT_ROOT"/src/*.json "$VT_ROOT/src/respring.html" "$VT_APP/"
 cp -R "$VT_ROOT/src/RecipePacks" "$VT_APP/"
 cp "$VT_ROOT"/src/*.png "$VT_APP/"
 for vt_lang in "$VT_ROOT"/src/*.lproj; do cp -R "$vt_lang" "$VT_APP/"; done
-cp "$VT_ROOT/Resources/KAMUI-LICENSE.txt" "$VT_APP/KAMUI-LICENSE.txt"
-cp "$VT_ROOT/UPSTREAM.json" "$VT_APP/KAMUI-UPSTREAM.json"
+cp "$VT_ROOT/Resources/THIRD-PARTY-NOTICES.txt" "$VT_APP/THIRD-PARTY-NOTICES.txt"
+cp "$VT_ROOT/UPSTREAM.json" "$VT_APP/UPSTREAM.json"
 node "$VT_ROOT/tools/package.cjs"

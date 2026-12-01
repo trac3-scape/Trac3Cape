@@ -102,6 +102,8 @@ UIView *VTWarningSwitch(UISwitch *toggle, NSString *warning) {
 }
 - (void)change:(NSDictionary *)recipe on:(BOOL)on {
     if (self.busy || VTRecoveryBusy()) return;
+    NSDictionary *snapshot = self.gestalt;
+    if (!snapshot) { BQAlert(self, @"Изменение не применено", @"Сначала прочитайте MobileGestalt."); return; }
     self.busy = YES; [self.tableView reloadData];
     dispatch_async(BQWorkQueue(), ^{
         NSString *error = nil; BOOL ok = NO; NSDictionary *updated = nil;
@@ -110,10 +112,14 @@ UIView *VTWarningSwitch(UISwitch *toggle, NSString *warning) {
             NSDictionary *baseline = [NSDictionary dictionaryWithContentsOfFile:BQBackupPath()];
             NSDictionary *original = [baseline[@"CacheExtra"] isKindOfClass:NSDictionary.class] ? baseline[@"CacheExtra"] : nil;
             if (live && original) {
-                NSMutableDictionary *extra = [live[@"CacheExtra"] mutableCopy];
-                for (NSString *key in recipe[@"values"]) { if (on) extra[key] = recipe[@"values"][key]; else if (original[key]) extra[key] = original[key]; else [extra removeObjectForKey:key]; }
-                live[@"CacheExtra"] = extra;
-                ok = BQSaveGestalt(live, &error); if (ok) updated = live;
+                if (![live isEqualToDictionary:snapshot]) {
+                    error = @"MobileGestalt изменён после последнего чтения. Обновите рецепты перед применением.";
+                } else {
+                    NSMutableDictionary *extra = [live[@"CacheExtra"] mutableCopy];
+                    for (NSString *key in recipe[@"values"]) { if (on) extra[key] = recipe[@"values"][key]; else if (original[key]) extra[key] = original[key]; else [extra removeObjectForKey:key]; }
+                    live[@"CacheExtra"] = extra;
+                    ok = BQSaveGestalt(live, &error); if (ok) updated = live;
+                }
             } else if (!error) error = @"Нет проверенной исходной копии MobileGestalt.";
         } @catch (NSException *exception) { error = exception.reason; }
         dispatch_async(dispatch_get_main_queue(), ^{

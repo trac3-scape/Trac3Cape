@@ -53,7 +53,7 @@ static void VTShare(UIViewController *vc, NSArray *items) {
     [super viewDidLayoutSubviews];
     CGFloat width = self.tableView.bounds.size.width;
     if (!self.tableView.tableHeaderView || fabs(self.tableView.tableHeaderView.frame.size.width - width) > 1) {
-        self.tableView.tableHeaderView = VTHeader(width, @"Твой iPhone. Твои твики.", @"Красный OLED · классическое оформление\nMCM-движок KAMUI");
+        self.tableView.tableHeaderView = VTHeader(width, @"Твой iPhone. Твои твики.", @"Красный OLED · классическое оформление\nДвижки доступа и проверяемые операции");
     }
 }
 - (void)refresh { [self.tableView reloadData]; }

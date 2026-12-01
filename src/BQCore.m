@@ -35,9 +35,37 @@ static BOOL bq_write_data(NSString *path, NSData *data, NSString **err);
 static int gTraversalState; // 0 unknown, 1 works, -1 unsupported
 static dispatch_queue_t gWorkQueue;
 static NSString *gLastEscapeMethod;
+static BOOL gActiveGroupSymlink;
 static BOOL bq_method_matches(NSString *method) {
     NSString *preferred = [[NSUserDefaults standardUserDefaults] stringForKey:@"Trac3CapeEscapeMethod"];
     return !preferred.length || [preferred isEqualToString:method];
+}
+static BOOL bq_uses_modern_posters(void) {
+    NSOperatingSystemVersion os = NSProcessInfo.processInfo.operatingSystemVersion;
+    return os.majorVersion > 26 || (os.majorVersion == 26 && os.minorVersion >= 4);
+}
+static NSString *bq_pb_provider_for_folder(NSString *folder) {
+    NSString *lower = folder.lowercaseString;
+    if ([lower containsString:@"mercuryposter"]) return kPBMercury;
+    if ([lower containsString:@"photosposter"] || [lower containsString:@"video-descriptor"]) return kPBPhotos;
+    if ([lower containsString:@"wallpaperkit"]) return bq_uses_modern_posters() ? kPBCollectionsModern : kPBCollections;
+    return bq_uses_modern_posters() ? kPBCollectionsModern : kPBCollections;
+}
+static NSString *bq_pb_store_version(NSString *container) {
+    NSString *link = nil;
+    int64_t h = BQEscape(container, &link);
+    if (h < 0 || !link.length) return kPBExtVersion;
+    NSString *root = [link stringByAppendingPathComponent:@"Library/Application Support/PRBPosterExtensionDataStore"];
+    NSArray *names = [[NSFileManager defaultManager] contentsOfDirectoryAtPath:root error:nil];
+    NSString *best = nil;
+    for (NSString *name in names) {
+        if (!name.length) continue;
+        NSScanner *scanner = [NSScanner scannerWithString:name];
+        NSInteger value = 0;
+        if ([scanner scanInteger:&value] && scanner.isAtEnd && value > 0 && (!best || value > best.integerValue)) best = name;
+    }
+    BQEndEscape(h);
+    return best ?: kPBExtVersion;
 }
 
 NSString *BQLogPath(void) {
@@ -128,7 +156,7 @@ static void *bq_sym(void *h, const char *a, const char *b) {
 
 static void bq_load_mcm(void) {
     if (![VTAccessManager.shared allowPrivateOperations:NULL]) return;
-    if (g.create) return;
+    if (g.h) return;
     memset(&g, 0, sizeof(g));
     g.h = dlopen("/usr/lib/system/libsystem_containermanager.dylib", RTLD_NOW | RTLD_LOCAL);
     if (!g.h) {
@@ -293,13 +321,13 @@ static void bq_restore_path(NSString *path, NSString *bak) {
             BQLog(@"restore %@ -> %@ failed: %@", bak, path, e);
         }
     } else {
-        if ([fm fileExistsAtPath:path]) {
-            struct stat st;
-            if (lstat(path.fileSystemRepresentation, &st) == 0 && S_ISLNK(st.st_mode)) {
-                [fm removeItemAtPath:path error:nil];
-            }
+        // fileExistsAtPath follows links, including dangling links, so check the
+        // directory entry itself before replacing a probe-created symlink.
+        struct stat st;
+        if (lstat(path.fileSystemRepresentation, &st) == 0 && S_ISLNK(st.st_mode)) {
+            [fm removeItemAtPath:path error:nil];
         }
-        if (![fm fileExistsAtPath:path]) {
+        if (lstat(path.fileSystemRepresentation, &st) != 0 && errno == ENOENT) {
             [fm createDirectoryAtPath:path withIntermediateDirectories:YES attributes:nil error:nil];
         }
     }
@@ -420,6 +448,9 @@ static int64_t bq_escape_symlink(NSString *target, NSString **linkOut) {
         bq_restore_path(caches, bak);
         return -2;
     }
+    // The directory entry is now owned by this escape attempt. Keep this set
+    // through query failures so the outer exception path can restore it.
+    gActiveGroupSymlink = YES;
     NSString *path = nil;
     // ContainerManager uses a different operation flag for App Group paths on
     // iOS 26. Keep the iOS 27 flag for other targets and for newer releases.
@@ -435,6 +466,7 @@ static int64_t bq_escape_symlink(NSString *target, NSString **linkOut) {
         return h;
     }
     bq_restore_path(caches, bak);
+    gActiveGroupSymlink = NO;
     return h;
 }
 
@@ -461,7 +493,11 @@ static int64_t bq_escape_attempt(NSString *target, NSString **linkOut) {
 
     // 1. Old bad_query: class 13 + part-domain traversal. No app group needed.
     //    Works on builds where the traversal is not patched (27.0.x), fails on 27.2.
-    if (bq_method_matches(@"class13-traversal") && gTraversalState >= 0 && target.isAbsolutePath) {
+    // A cached failure is only an optimization for automatic scans; manual
+    // detection must retry the explicitly selected method on every run.
+    if (bq_method_matches(@"class13-traversal") &&
+        (gTraversalState >= 0 || [[[NSUserDefaults standardUserDefaults] stringForKey:@"Trac3CapeEscapeMethod"] isEqualToString:@"class13-traversal"]) &&
+        target.isAbsolutePath) {
         NSString *dom = [bq_dots(12) stringByAppendingString:target];
         NSString *p = nil;
         int64_t h = bq_query_escape(13, kMGGroup, YES, 3, dom, 0x8100000000ULL,
@@ -527,6 +563,7 @@ static int64_t bq_escape_attempt(NSString *target, NSString **linkOut) {
 int64_t BQEscape(NSString *target, NSString **linkOut) {
     [bq_lease_lock() lock];
     gLastEscapeMethod = nil;
+    gActiveGroupSymlink = NO;
     int64_t handle = -1;
     @try { handle = bq_escape_attempt(target, linkOut); }
     @catch (NSException *exception) {
@@ -561,21 +598,30 @@ NSArray<NSDictionary *> *BQDetectEscapeMethods(NSString **err) {
     NSArray *identifiers = @[@"class13-traversal", @"class7-app-group", @"class13-direct", @"class12-geod-traversal"];
     NSString *saved = [[NSUserDefaults standardUserDefaults] stringForKey:@"Trac3CapeEscapeMethod"];
     NSMutableArray *available = [NSMutableArray array];
-    int64_t last = -1;
-    for (NSString *identifier in identifiers) {
-        BQSetPreferredEscapeMethod(identifier);
-        NSString *link = nil;
-        int64_t handle = BQEscape(BQMobileGestaltPath(), &link);
-        last = handle;
-        if (handle >= 0) {
-            [available addObject:@{ @"id": identifier, @"name": identifier }];
-            BQEndEscape(handle);
+    NSString *lastError = nil;
+    @try {
+        for (NSString *identifier in identifiers) {
+            BQSetPreferredEscapeMethod(identifier);
+            NSString *probeError = nil;
+            // Escape the directory, not the plist: class-7 redirects Caches to
+            // the target itself, and a file target cannot contain a probe file.
+            BOOL writable = BQCheckAccess(BQMobileGestaltPath().stringByDeletingLastPathComponent,
+                                          YES, &probeError);
+            if (writable) {
+                [available addObject:@{ @"id": identifier, @"name": identifier, @"available": @YES, @"reason": @"Чтение и пробная запись пройдены." }];
+            } else {
+                NSString *reason = probeError ?: @"Целевой каталог не удалось открыть и записать.";
+                lastError = reason;
+                [available addObject:@{ @"id": identifier, @"name": identifier, @"available": @NO, @"reason": reason }];
+                BQLog(@"method %@ failed real I/O: %@", identifier, reason);
+            }
         }
+    } @finally {
+        if (saved.length && [identifiers containsObject:saved]) BQSetPreferredEscapeMethod(saved);
+        else BQSetPreferredEscapeMethod(nil);
+        gLastEscapeMethod = nil;
     }
-    if (saved.length && [identifiers containsObject:saved]) BQSetPreferredEscapeMethod(saved);
-    else BQSetPreferredEscapeMethod(nil);
-    gLastEscapeMethod = nil;
-    if (!available.count && err) *err = [NSString stringWithFormat:@"No KAMUI escape strategy succeeded (%lld).", (long long)last];
+    if (lastError.length && err) *err = lastError;
     return available;
 }
 
@@ -583,16 +629,23 @@ void BQEndEscape(int64_t handle) {
     if (handle < 0) return;
     if (handle == INT64_MAX) { [bq_lease_lock() unlock]; return; }
     @try {
-    if (handle >= 0 && g.release) bq_safe_release(handle);
-    if (!BQGroupID().length) return;
-    NSString *groot = BQGroupRoot();
-    NSString *lib = [groot stringByAppendingPathComponent:@"Library"];
-    NSString *caches = [lib stringByAppendingPathComponent:@"Caches"];
-    NSString *bak = [lib stringByAppendingPathComponent:@"Caches.bqtool"];
-    bq_restore_path(caches, bak);
+        if (g.release) bq_safe_release(handle);
+        // Only the class-7 strategy changes the group directory. Other strategies
+        // must leave the user's existing Caches entry untouched, but must still
+        // release the shared lease below.
+        if (gActiveGroupSymlink && BQGroupID().length) {
+            NSString *groot = BQGroupRoot();
+            NSString *lib = [groot stringByAppendingPathComponent:@"Library"];
+            NSString *caches = [lib stringByAppendingPathComponent:@"Caches"];
+            NSString *bak = [caches stringByAppendingString:@".bqtool"];
+            bq_restore_path(caches, bak);
+        }
     } @catch (NSException *exception) {
         BQLog(@"Escape cleanup failed: %@", exception.reason);
-    } @finally { [bq_lease_lock() unlock]; }
+    } @finally {
+        gActiveGroupSymlink = NO;
+        [bq_lease_lock() unlock];
+    }
 }
 
 static int bq_probe_base(NSString *base, uint64_t cls, NSString *ident, NSString *target, NSString *label) {
@@ -1109,9 +1162,12 @@ static NSArray<NSString *> *bq_find_descriptors(NSString *root) {
         NSString *full = [root stringByAppendingPathComponent:name];
         NSString *l = name.lowercaseString;
         if ([l isEqualToString:@"container"]) {
-            NSString *extRoot = [full stringByAppendingPathComponent:
-                @"Library/Application Support/PRBPosterExtensionDataStore/61/Extensions"];
-            if ([[NSFileManager defaultManager] fileExistsAtPath:extRoot]) {
+            NSString *storeRoot = [full stringByAppendingPathComponent:@"Library/Application Support/PRBPosterExtensionDataStore"];
+            NSArray *versions = bq_children(storeRoot);
+            NSArray *sortedVersions = [versions sortedArrayUsingComparator:^NSComparisonResult(NSString *a, NSString *b) { return [b integerValue] - [a integerValue]; }];
+            for (NSString *version in sortedVersions) {
+                NSString *extRoot = [storeRoot stringByAppendingPathComponent:[version stringByAppendingPathComponent:@"Extensions"]];
+                if (![[NSFileManager defaultManager] fileExistsAtPath:extRoot]) continue;
                 for (NSString *ext in bq_children(extRoot)) {
                     NSString *desc = [[extRoot stringByAppendingPathComponent:ext]
                                       stringByAppendingPathComponent:@"descriptors"];
@@ -1174,7 +1230,7 @@ static void bq_randomize_descriptor(NSString *dir) {
 
 // ------------------------------------------------------------ PosterBoard ---
 NSArray<NSString *> *BQPosterBoardExtensions(void) {
-    return @[kPBCollections, kPBMercury, kPBPhotos];
+    return @[bq_uses_modern_posters() ? kPBCollectionsModern : kPBCollections, kPBMercury, kPBPhotos];
 }
 
 NSString *BQPosterBoardDescriptorsPath(NSString *ext) {
@@ -1182,7 +1238,7 @@ NSString *BQPosterBoardDescriptorsPath(NSString *ext) {
     if (!container.length) return nil;
     return [container stringByAppendingPathComponent:
             [NSString stringWithFormat:@"Library/Application Support/PRBPosterExtensionDataStore/%@/Extensions/%@/descriptors",
-             kPBExtVersion, ext]];
+             bq_pb_store_version(container), ext]];
 }
 
 static BOOL bq_is_pb_container(NSString *path) {
@@ -1233,7 +1289,7 @@ NSString *BQFindPosterBoardContainer(NSString **err) {
 static BOOL bq_ensure_pb_descriptors(NSString *container, NSString *ext, NSString **err) {
     NSString *target = [container stringByAppendingPathComponent:
         [NSString stringWithFormat:@"Library/Application Support/PRBPosterExtensionDataStore/%@/Extensions/%@/descriptors",
-         kPBExtVersion, ext]];
+         bq_pb_store_version(container), ext]];
     NSString *link = nil;
     int64_t h = BQEscape(container, &link);
     if (h < 0) {
@@ -1393,7 +1449,7 @@ static BOOL bq_write_pb_refresh_prefs(NSString *container) {
 static NSString *bq_descriptor_target(NSString *container, NSString *ext) {
     return [container stringByAppendingPathComponent:
             [NSString stringWithFormat:@"Library/Application Support/PRBPosterExtensionDataStore/%@/Extensions/%@/descriptors",
-             kPBExtVersion, ext]];
+             bq_pb_store_version(container), ext]];
 }
 
 static NSDictionary *bq_install_descriptor(NSString *folder, NSString *container, NSString *ext,
@@ -1597,11 +1653,7 @@ BOOL BQApplyTendies(NSURL *url, int *count, NSString **err) {
     NSString *installFailure = nil;
     for (NSString *folder in folders) {
         // Determine provider from the path inside the archive.
-        NSString *ext = kPBCollections;
-        NSString *lower = folder.lowercaseString;
-        if ([lower containsString:@"mercuryposter"]) ext = kPBMercury;
-        else if ([lower containsString:@"photosposter"] || [lower containsString:@"video-descriptor"]) ext = kPBPhotos;
-        else if ([lower containsString:@"wallpaperkit"]) ext = kPBCollections;
+        NSString *ext = bq_pb_provider_for_folder(folder);
 
         BOOL preserveIDs = [folder containsString:@"/container/"];
         if (!preserveIDs) bq_randomize_descriptor(folder);
@@ -1666,7 +1718,7 @@ BOOL BQResetPosterBoard(NSString **err) {
         }
         NSString *target = [container stringByAppendingPathComponent:
             [NSString stringWithFormat:@"Library/Application Support/PRBPosterExtensionDataStore/%@/Extensions/%@/descriptors",
-             kPBExtVersion, ext]];
+             bq_pb_store_version(container), ext]];
         NSString *link = nil;
         int64_t h = BQEscape(target, &link);
         if (h < 0) continue;

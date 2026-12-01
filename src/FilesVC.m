@@ -246,20 +246,31 @@
     BOOL access = [u startAccessingSecurityScopedResource];
     NSData *data = [NSData dataWithContentsOfURL:u];
     if (access) [u stopAccessingSecurityScopedResource];
-    if (!data.length) { BQAlert(self, NSLocalizedString(@"Import failed", nil), NSLocalizedString(@"The selected file is empty.", nil)); return; }
+    if (!data) { BQAlert(self, NSLocalizedString(@"Import failed", nil), NSLocalizedString(@"The selected file could not be read.", nil)); return; }
+    if (data.length > 8 * 1024 * 1024) { BQAlert(self, NSLocalizedString(@"Import failed", nil), @"Файл превышает лимит импорта 8 МБ."); return; }
     NSString *name = u.lastPathComponent.length ? u.lastPathComponent : NSLocalizedString(@"File", nil);
     NSString *rel = self.rel.length ? [self.rel stringByAppendingPathComponent:name] : name;
     BQConfirm(self, @"Импортировать файл?", rel, ^{
         dispatch_async(BQWorkQueue(), ^{
             NSString *err = nil;
-            NSData *original = BQReadPath(self.container, rel, NULL);
-            BOOL ok;
-            if (original) ok = VTApplyPack(VTMakeFilePack([@"Импорт: " stringByAppendingString:name], self.container, rel, original, data), NULL, &err);
-            else {
-                ok = BQWritePath(self.container, rel, data, &err);
-                NSData *check = ok ? BQReadPath(self.container, rel, &err) : nil;
-                ok = check && [check isEqualToData:data];
-                if (!ok && !err) err = @"Не пройдена проверка записи импортированного файла";
+            NSDictionary *stat = BQStatPath(self.container, rel, NULL);
+            BOOL ok = NO;
+            if (stat) {
+                if ([stat[@"isDir"] boolValue] || [stat[@"size"] unsignedLongLongValue] > 8 * 1024 * 1024) err = @"Цель является папкой или превышает лимит 8 МБ.";
+                else {
+                    NSData *original = BQReadPath(self.container, rel, &err);
+                    if (original) ok = VTApplyPack(VTMakeFilePack([@"Импорт: " stringByAppendingString:name], self.container, rel, original, data), NULL, &err);
+                }
+            } else {
+                NSString *parent = rel.stringByDeletingLastPathComponent;
+                NSDictionary *parentStat = BQStatPath(self.container, [parent isEqual:@"."] ? @"" : parent, &err);
+                if (parentStat && [parentStat[@"isDir"] boolValue]) {
+                    err = nil;
+                    ok = BQWritePath(self.container, rel, data, &err);
+                    NSData *check = ok ? BQReadPath(self.container, rel, &err) : nil;
+                    ok = check && [check isEqualToData:data];
+                    if (!ok && !err) err = @"Не пройдена проверка записи импортированного файла";
+                } else if (parentStat) err = @"Папка назначения недоступна.";
             }
             dispatch_async(dispatch_get_main_queue(), ^{ if (!ok) BQAlert(self, @"Импорт не выполнен", err ?: @"Ошибка записи"); [self load]; });
         });

@@ -24,6 +24,11 @@ jobs:
       - name: Generate Xcode project metadata
         run: node tools/xcode-project.cjs
 
+      - name: Validate Xcode project on macOS 15
+        run: |
+          xcodebuild -version
+          xcodebuild -project VezdTW.xcodeproj -scheme Trac3Cape -sdk iphoneos -configuration Release -derivedDataPath "$RUNNER_TEMP/trac3cape-derived" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
+
       - name: Build unsigned arm64 IPA
         run: |
           node tools/create-recipe-packs.cjs

@@ -37,7 +37,7 @@
 "MCM symlink escape" = "تجاوز الحاوية عبر MCM وsymlink";
 "Group name" = "اسم المجموعة";
 "This iPhone is provided specifically for testing.\nManaged by group: %@" = "هذا الـ iPhone مخصص للاختبار.\nمُدار بواسطة المجموعة: %@";
-"Restart KAMUI to apply the language." = "أعد تشغيل KAMUI لتطبيق اللغة.";
+"Restart Trac3Cape to apply the language." = "أعد تشغيل Trac3Cape لتطبيق اللغة.";
 "Actions" = "الإجراءات";
 "Tweaks" = "التعديلات";
 "Advanced" = "متقدم";
@@ -205,7 +205,7 @@
 "Sets the US region and generative-model capability. Force-enabling on unsupported devices can break Face ID or system stability." = "يضبط منطقة الولايات المتحدة وإمكانية النماذج التوليدية. قد يؤدي فرض التفعيل على جهاز غير مدعوم إلى تعطيل Face ID أو استقرار النظام.";
 "Spoofs ProductType, HardwareModel and CPUModel so Apple Intelligence/Siri checks see a supported device. This can temporarily break Face ID and system stability. A backup is kept in OriginalGestalt.plist." = "ينتحل ProductType وHardwareModel وCPUModel لتتعامل فحوص Apple Intelligence/Siri مع الجهاز كجهاز مدعوم. قد يتعطل Face ID واستقرار النظام مؤقتًا. تُحفظ نسخة في OriginalGestalt.plist.";
 "Tap a key to edit; swipe left to delete. Changes are written only when you tap Apply." = "اضغط على مفتاح لتعديله، واسحب لليسار لحذفه. لا تُحفظ التغييرات إلا عند الضغط على تطبيق.";
-"The banner is shown inside KAMUI only. Changing the system Settings banner requires MDM/supervision enrollment." = "يظهر الشريط داخل KAMUI فقط. يتطلب تغيير شريط إعدادات النظام التسجيل عبر MDM أو الإشراف.";
+"The banner is shown inside Trac3Cape only. Changing the system Settings banner requires MDM/supervision enrollment." = "يظهر الشريط داخل Trac3Cape فقط. يتطلب تغيير شريط إعدادات النظام التسجيل عبر MDM أو الإشراف.";
 "These tweaks can break features or softbrick the device if misused. Backup exists in Documents/OriginalGestalt.plist." = "قد تؤدي هذه التعديلات عند إساءة استخدامها إلى تعطيل ميزات أو إفساد الجهاز. توجد نسخة احتياطية في Documents/OriginalGestalt.plist.";
 "This label is shown in the app banner. It does not install an MDM enrollment or change iOS Settings." = "يظهر هذا الاسم في شريط التطبيق. لا يثبّت تسجيل MDM ولا يغيّر إعدادات iOS.";
 "This restarts SpringBoard. Open apps will be closed." = "سيؤدي ذلك إلى إعادة تشغيل SpringBoard وإغلاق التطبيقات المفتوحة.";
@@ -224,13 +224,13 @@
 "123 / -1" = "123 / -1";
 "Collection — use a plist tool" = "لا يمكن تعديل المجموعة إلا بأداة plist";
 "HTTP %ld" = "رمز HTTP %ld";
-"KAMUI is MIT licensed and free for everyone. No allowlist, no tester group. Use only on devices you own or have permission to modify. UI inspired by mond. NeoSpring by neonmodder123/skadz108." = "KAMUI مجاني ومرخّص بموجب MIT. لا توجد قائمة سماح أو مجموعة مختبرين. استخدمه فقط على أجهزتك أو بإذن المالك. استُلهمت الواجهة من mond. NeoSpring من neonmodder123/skadz108.";
+"Trac3Cape is MIT licensed and free for everyone. No allowlist, no tester group. Use only on devices you own or have permission to modify. UI inspired by mond. NeoSpring by neonmodder123/skadz108." = "Trac3Cape مجاني ومرخّص بموجب MIT. لا توجد قائمة سماح أو مجموعة مختبرين. استخدمه فقط على أجهزتك أو بإذن المالك. استُلهمت الواجهة من mond. NeoSpring من neonmodder123/skadz108.";
 "Revert" = "تراجع";
-"The banner is shown inside KAMUI only. Changing the system Settings banner requires MDM/supervision enrollment. The class-2 fallback is off by default because moving Library can make the sandbox terminate the app." = "يظهر الشريط داخل KAMUI فقط. يتطلب تغيير شريط إعدادات iOS تسجيل MDM/الإشراف. خيار Class-2 الاحتياطي معطّل افتراضيًا لأن نقل Library قد يجعل النظام ينهي التطبيق.";
+"The banner is shown inside Trac3Cape only. Changing the system Settings banner requires MDM/supervision enrollment. The class-2 fallback is off by default because moving Library can make the sandbox terminate the app." = "يظهر الشريط داخل Trac3Cape فقط. يتطلب تغيير شريط إعدادات iOS تسجيل MDM/الإشراف. خيار Class-2 الاحتياطي معطّل افتراضيًا لأن نقل Library قد يجعل النظام ينهي التطبيق.";
 "The selected file is empty." = "الملف المحدد فارغ.";
 "e.g. 2976" = "مثال: 2976";
 "write error" = "خطأ في الكتابة";
-"%d descriptor(s) written.\n\n1. Open PosterBoard once so it discovers the new wallpapers.\n2. Close PosterBoard from the App Switcher.\n3. Return to KAMUI and tap Respring.\n4. After respring, touch and hold the Lock Screen, tap +, and select the wallpaper." = "تمت كتابة %d واصفًا.\n\n1. افتح PosterBoard ليكتشف الخلفيات الجديدة.\n2. أغلق PosterBoard من مبدّل التطبيقات.\n3. عُد إلى KAMUI واضغط «إعادة التشغيل».\n4. بعد إعادة التشغيل، اضغط مطولًا على شاشة القفل، واضغط «+»، ثم اختر الخلفية.";
+"%d descriptor(s) written.\n\n1. Open PosterBoard once so it discovers the new wallpapers.\n2. Close PosterBoard from the App Switcher.\n3. Return to Trac3Cape and tap Respring.\n4. After respring, touch and hold the Lock Screen, tap +, and select the wallpaper." = "تمت كتابة %d واصفًا.\n\n1. افتح PosterBoard ليكتشف الخلفيات الجديدة.\n2. أغلق PosterBoard من مبدّل التطبيقات.\n3. عُد إلى Trac3Cape واضغط «إعادة التشغيل».\n4. بعد إعادة التشغيل، اضغط مطولًا على شاشة القفل، واضغط «+»، ثم اختر الخلفية.";
 "temporary file write failed (%s)" = "تعذرت كتابة الملف المؤقت (%s)";
 "escape to MobileGestalt failed (%lld)" = "تعذر الوصول إلى MobileGestalt (%lld)";
 "MobileGestalt plist missing or invalid" = "ملف MobileGestalt مفقود أو غير صالح";
