@@ -1,12 +1,11 @@
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
 const root=path.resolve(__dirname,'..');const project=path.join(root,'VezdTW.xcodeproj');fs.mkdirSync(project,{recursive:true});
 const resources=path.join(root,'Resources');fs.mkdirSync(resources,{recursive:true});
-fs.copyFileSync(path.join(root,'UPSTREAM.json'),path.join(resources,'KAMUI-UPSTREAM.json'));
 const id=key=>crypto.createHash('sha256').update('Trac3Cape:'+key).digest('hex').slice(0,24).toUpperCase();
 const q=x=>JSON.stringify(x);const entries=[];
 const object=(key,type,fields)=>{entries.push(`${id(key)} = { isa = ${type}; ${fields} };`);return id(key);};
 const sources=fs.readdirSync(path.join(root,'src')).filter(x=>x.endsWith('.m'));
-const assets=fs.readdirSync(path.join(root,'src')).filter(x=>x.endsWith('.png')||x.endsWith('.lproj')||x.endsWith('.json')||x==='RecipePacks'||x==='respring.html').map(x=>'src/'+x).concat(['Resources/KAMUI-LICENSE.txt','Resources/KAMUI-UPSTREAM.json']);
+const assets=fs.readdirSync(path.join(root,'src')).filter(x=>x.endsWith('.png')||x.endsWith('.lproj')||x.endsWith('.json')||x==='RecipePacks'||x==='respring.html').map(x=>'src/'+x).concat(['Resources/THIRD-PARTY-NOTICES.txt']);
 const sourceRefs=[],sourceBuild=[],resourceRefs=[],resourceBuild=[],frameworkRefs=[],frameworkBuild=[];
 for(const name of sources){const key='source:'+name;sourceRefs.push(object(key,'PBXFileReference',`lastKnownFileType = sourcecode.c.objc; path = ${q('src/'+name)}; sourceTree = SOURCE_ROOT;`));sourceBuild.push(object('build:'+key,'PBXBuildFile',`fileRef = ${id(key)};`));}
 for(const asset of assets){const key='asset:'+asset;const type=asset.endsWith('.lproj')||asset.endsWith('/RecipePacks')?'folder':asset.endsWith('.png')?'image.png':'text';resourceRefs.push(object(key,'PBXFileReference',`lastKnownFileType = ${type}; path = ${q(asset)}; sourceTree = SOURCE_ROOT;`));resourceBuild.push(object('build:'+key,'PBXBuildFile',`fileRef = ${id(key)};`));}

@@ -1,4 +1,9 @@
-MIT License
+Trac3Cape third-party notices
+
+This release includes code and concepts distributed under their original licenses.
+The complete upstream references are listed in UPSTREAM.json.
+
+MIT License notice
 
 Copyright (c) 2026 KAMUI contributors
 

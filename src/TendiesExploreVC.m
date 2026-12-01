@@ -492,7 +492,7 @@ static NSString * const kWallpaperCell = @"WallpaperCardCell";
                         [work hide];
                         if (!ok) { BQAlert(self, NSLocalizedString(@"Apply failed", nil), applyError ?: NSLocalizedString(@"unknown error", nil)); return; }
                         UIAlertController *done = [UIAlertController alertControllerWithTitle:NSLocalizedString(@"Applied", nil)
-                            message:[NSString stringWithFormat:NSLocalizedString(@"%d descriptor(s) written.\n\n1. Open PosterBoard once so it discovers the new wallpapers.\n2. Close PosterBoard from the App Switcher.\n3. Return to KAMUI and tap Respring.\n4. After respring, touch and hold the Lock Screen, tap +, and select the wallpaper.", nil), count]
+                            message:[NSString stringWithFormat:NSLocalizedString(@"%d descriptor(s) written.\n\n1. Open PosterBoard once so it discovers the new wallpapers.\n2. Close PosterBoard from the App Switcher.\n3. Return to Trac3Cape and tap Respring.\n4. After respring, touch and hold the Lock Screen, tap +, and select the wallpaper.", nil), count]
                             preferredStyle:UIAlertControllerStyleAlert];
                         [done addAction:[UIAlertAction actionWithTitle:NSLocalizedString(@"Open PosterBoard", nil) style:UIAlertActionStyleDefault handler:^(__unused UIAlertAction *x) {
                             if (!BQOpenPosterBoard()) BQAlert(self, NSLocalizedString(@"Open failed", nil), NSLocalizedString(@"Could not open com.apple.PosterBoard.", nil));

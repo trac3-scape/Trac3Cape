@@ -52,7 +52,7 @@ UIView *VTHeader(CGFloat width, NSString *title, NSString *subtitle) {
     line.backgroundColor = VTAccent(); line.layer.cornerRadius = 2;
     [header addSubview:line];
     UILabel *brand = [[UILabel alloc] initWithFrame:CGRectMake(38, 20, width - 58, 18)];
-    brand.text = @"TRAC3CAPE / KAMUI ENGINE";
+    brand.text = @"TRAC3CAPE / ACCESS ENGINE";
     brand.textColor = VTAccent(); brand.font = [UIFont monospacedSystemFontOfSize:10 weight:UIFontWeightBold];
     [header addSubview:brand];
     UILabel *name = [[UILabel alloc] initWithFrame:CGRectMake(36, 42, width - 56, 38)];

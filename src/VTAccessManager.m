@@ -74,8 +74,8 @@ static BOOL VTProbeDirectory(NSURL *directory, NSString **error) {
         self.workingURL = [NSURL fileURLWithPath:docs isDirectory:YES];
         // Even an accidental getter on a menu must not start introspection.
         if (!self.checksRequested) return;
-        self.permissionsPrepared = YES;
         VTJournalSetStage(VTStageSignature, "Manual check: reading the running signature through optional SecTask symbols");
+        BOOL preparationCompleted = NO;
         @try {
             NSError *directoryError = nil;
             if (![fm createDirectoryAtURL:self.workingURL withIntermediateDirectories:YES attributes:nil error:&directoryError])
@@ -130,16 +130,22 @@ static BOOL VTProbeDirectory(NSURL *directory, NSString **error) {
                     BQLog(@"App Group %@ exception: %@", identifier, exception.reason);
                 }
             }
+            preparationCompleted = YES;
         } @catch (NSException *exception) {
             self.debugAllowed = NO;
             BQLog(@"Access preparation exception: %@", exception.reason);
         }
+        if (!preparationCompleted) return;
         NSString *writeError = nil;
         VTJournalSetStage(VTStageWorkingDirectory, "Manual check: testing the selected working directory");
         VTProbeDirectory(self.workingURL, &writeError);
-        NSString *debugWarning = self.debugAllowed ? nil : @"Нет отладочных прав, твики могут не работать. Проверка MCM и системные изменения отключены.";
+        // get-task-allow controls debugger attachment, not MCM sandbox extensions.
+        // Missing it is useful signing information, but cannot decide whether a
+        // private query or a verified file operation will succeed on this device.
+        NSString *debugWarning = self.debugAllowed ? nil : @"get-task-allow отсутствует: отладка процесса недоступна. Доступ MCM определяется отдельной проверкой чтения и записи на устройстве.";
         self.startupWarning = writeError && debugWarning ? [debugWarning stringByAppendingFormat:@"\n\n%@", writeError] : writeError ?: debugWarning;
         BQLog(@"Access: signatureKnown=%d get-task-allow=%d groups=%@ selected=%@ work=%@", self.entitlementsKnown, self.debugAllowed, self.applicationGroups, self.groupIdentifier ?: @"Documents", self.workingURL.path);
+        self.permissionsPrepared = YES;
     }
 }
 - (BOOL)checkWorkingDirectory:(NSString **)error {
@@ -157,11 +163,9 @@ static BOOL VTProbeDirectory(NSURL *directory, NSString **error) {
         if (error) *error = @"Сначала откройте вкладку «Проверка» и нажмите «Проверить работоспособность».";
         return NO;
     }
-    // Conservative policy: do not test ptrace or executable-memory permissions.
-    if (self.debugAllowed) return YES;
-    NSString *reason = @"Нет отладочных прав, твики могут не работать. MCM недоступен в безопасном режиме.";
-    if (error) *error = reason;
-    BQLog(@"%@", reason);
-    return NO;
+    // This gates only the explicit user action. A debugger entitlement neither
+    // grants MCM extensions nor proves that the target container is accessible.
+    // BQCore checks symbols, token consumption, and actual target I/O separately.
+    return YES;
 }
 @end

@@ -37,7 +37,7 @@
 "MCM symlink escape" = "Обход песочницы через MCM и symlink";
 "Group name" = "Название группы";
 "This iPhone is provided specifically for testing.\nManaged by group: %@" = "Этот iPhone выдан специально для тестирования.\nУправляется группой: %@";
-"Restart KAMUI to apply the language." = "Перезапустите KAMUI, чтобы применить язык.";
+"Restart Trac3Cape to apply the language." = "Перезапустите Trac3Cape, чтобы применить язык.";
 "Actions" = "Действия";
 "Tweaks" = "Твики";
 "Advanced" = "Дополнительно";
@@ -210,7 +210,7 @@
 "Sets the US region and generative-model capability. Force-enabling on unsupported devices can break Face ID or system stability." = "Устанавливает регион США и поддержку генеративных моделей. Принудительное включение на неподдерживаемом устройстве может нарушить Face ID или стабильность системы.";
 "Spoofs ProductType, HardwareModel and CPUModel so Apple Intelligence/Siri checks see a supported device. This can temporarily break Face ID and system stability. A backup is kept in OriginalGestalt.plist." = "Подменяет ProductType, HardwareModel и CPUModel, чтобы проверки Apple Intelligence/Siri видели поддерживаемое устройство. Это может временно нарушить Face ID и стабильность системы. Копия хранится в OriginalGestalt.plist.";
 "Tap a key to edit; swipe left to delete. Changes are written only when you tap Apply." = "Нажмите ключ, чтобы изменить его; смахните влево, чтобы удалить. Изменения сохраняются только после нажатия «Применить».";
-"The banner is shown inside KAMUI only. Changing the system Settings banner requires MDM/supervision enrollment." = "Баннер отображается только в KAMUI. Для изменения баннера в системных настройках требуется регистрация MDM или надзор.";
+"The banner is shown inside Trac3Cape only. Changing the system Settings banner requires MDM/supervision enrollment." = "Баннер отображается только в Trac3Cape. Для изменения баннера в системных настройках требуется регистрация MDM или надзор.";
 "These tweaks can break features or softbrick the device if misused. Backup exists in Documents/OriginalGestalt.plist." = "При неправильном использовании твики могут нарушить работу функций или вызвать сбой устройства. Резервная копия: Documents/OriginalGestalt.plist.";
 "This label is shown in the app banner. It does not install an MDM enrollment or change iOS Settings." = "Эта подпись отображается в баннере приложения. Она не устанавливает профиль MDM и не меняет настройки iOS.";
 "This restarts SpringBoard. Open apps will be closed." = "Это перезапустит SpringBoard и закроет открытые приложения.";
@@ -224,13 +224,13 @@
 "123 / -1" = "123 / -1";
 "Collection — use a plist tool" = "Коллекцию можно изменить только plist-редактором";
 "HTTP %ld" = "Код HTTP %ld";
-"KAMUI is MIT licensed and free for everyone. No allowlist, no tester group. Use only on devices you own or have permission to modify. UI inspired by mond. NeoSpring by neonmodder123/skadz108." = "KAMUI распространяется бесплатно по лицензии MIT. Нет списков доступа и групп тестеров. Используйте только на своих устройствах или с разрешения владельца. Интерфейс вдохновлён mond. NeoSpring создан neonmodder123/skadz108.";
+"Trac3Cape is MIT licensed and free for everyone. No allowlist, no tester group. Use only on devices you own or have permission to modify. UI inspired by mond. NeoSpring by neonmodder123/skadz108." = "Trac3Cape распространяется бесплатно по лицензии MIT. Нет списков доступа и групп тестеров. Используйте только на своих устройствах или с разрешения владельца. Интерфейс вдохновлён mond. NeoSpring создан neonmodder123/skadz108.";
 "Revert" = "Откатить";
-"The banner is shown inside KAMUI only. Changing the system Settings banner requires MDM/supervision enrollment. The class-2 fallback is off by default because moving Library can make the sandbox terminate the app." = "Баннер показывается только в KAMUI. Для изменения баннера в настройках iOS нужна регистрация MDM/надзор. Резервный метод Class-2 выключен: перенос Library может привести к завершению приложения системой.";
+"The banner is shown inside Trac3Cape only. Changing the system Settings banner requires MDM/supervision enrollment. The class-2 fallback is off by default because moving Library can make the sandbox terminate the app." = "Баннер показывается только в Trac3Cape. Для изменения баннера в настройках iOS нужна регистрация MDM/надзор. Резервный метод Class-2 выключен: перенос Library может привести к завершению приложения системой.";
 "The selected file is empty." = "Выбранный файл пуст.";
 "e.g. 2976" = "например, 2976";
 "write error" = "ошибка записи";
-"%d descriptor(s) written.\n\n1. Open PosterBoard once so it discovers the new wallpapers.\n2. Close PosterBoard from the App Switcher.\n3. Return to KAMUI and tap Respring.\n4. After respring, touch and hold the Lock Screen, tap +, and select the wallpaper." = "Записано дескрипторов: %d.\n\n1. Откройте PosterBoard, чтобы он обнаружил новые обои.\n2. Закройте PosterBoard через переключатель приложений.\n3. Вернитесь в KAMUI и нажмите «Перезапуск».\n4. После перезапуска зажмите экран блокировки, нажмите «+» и выберите обои.";
+"%d descriptor(s) written.\n\n1. Open PosterBoard once so it discovers the new wallpapers.\n2. Close PosterBoard from the App Switcher.\n3. Return to Trac3Cape and tap Respring.\n4. After respring, touch and hold the Lock Screen, tap +, and select the wallpaper." = "Записано дескрипторов: %d.\n\n1. Откройте PosterBoard, чтобы он обнаружил новые обои.\n2. Закройте PosterBoard через переключатель приложений.\n3. Вернитесь в Trac3Cape и нажмите «Перезапуск».\n4. После перезапуска зажмите экран блокировки, нажмите «+» и выберите обои.";
 "temporary file write failed (%s)" = "не удалось записать временный файл (%s)";
 "escape to MobileGestalt failed (%lld)" = "не удалось получить доступ к MobileGestalt (%lld)";
 "MobileGestalt plist missing or invalid" = "Файл MobileGestalt отсутствует или повреждён";

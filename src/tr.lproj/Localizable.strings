@@ -37,7 +37,7 @@
 "MCM symlink escape" = "MCM ve symlink ile sandbox atlatma";
 "Group name" = "Grup adı";
 "This iPhone is provided specifically for testing.\nManaged by group: %@" = "Bu iPhone özellikle test için sağlanmıştır.\nYöneten grup: %@";
-"Restart KAMUI to apply the language." = "Dili uygulamak için KAMUI'yi yeniden başlatın.";
+"Restart Trac3Cape to apply the language." = "Dili uygulamak için Trac3Cape'yi yeniden başlatın.";
 "Actions" = "İşlemler";
 "Tweaks" = "İnce ayarlar";
 "Advanced" = "Gelişmiş";
@@ -205,7 +205,7 @@
 "Sets the US region and generative-model capability. Force-enabling on unsupported devices can break Face ID or system stability." = "ABD bölgesini ve üretken model yeteneğini ayarlar. Desteklenmeyen aygıtta zorla etkinleştirmek Face ID'yi veya sistem kararlılığını bozabilir.";
 "Spoofs ProductType, HardwareModel and CPUModel so Apple Intelligence/Siri checks see a supported device. This can temporarily break Face ID and system stability. A backup is kept in OriginalGestalt.plist." = "Apple Intelligence/Siri denetimlerinin aygıtı desteklenen görmesi için ProductType, HardwareModel ve CPUModel taklit edilir. Face ID ve sistem kararlılığı geçici olarak bozulabilir. Yedek OriginalGestalt.plist içinde tutulur.";
 "Tap a key to edit; swipe left to delete. Changes are written only when you tap Apply." = "Düzenlemek için anahtara dokunun, silmek için sola kaydırın. Değişiklikler yalnızca Uygula'ya dokununca yazılır.";
-"The banner is shown inside KAMUI only. Changing the system Settings banner requires MDM/supervision enrollment." = "Banner yalnızca KAMUI içinde gösterilir. Sistem Ayarları banner’ını değiştirmek için MDM veya denetimli kayıt gerekir.";
+"The banner is shown inside Trac3Cape only. Changing the system Settings banner requires MDM/supervision enrollment." = "Banner yalnızca Trac3Cape içinde gösterilir. Sistem Ayarları banner’ını değiştirmek için MDM veya denetimli kayıt gerekir.";
 "These tweaks can break features or softbrick the device if misused. Backup exists in Documents/OriginalGestalt.plist." = "Yanlış kullanım özellikleri bozabilir veya aygıtı açılmaz hâle getirebilir. Yedek Documents/OriginalGestalt.plist konumunda.";
 "This label is shown in the app banner. It does not install an MDM enrollment or change iOS Settings." = "Bu etiket yalnızca uygulama banner'ında görünür. MDM kaydı yüklemez veya iOS Ayarları'nı değiştirmez.";
 "This restarts SpringBoard. Open apps will be closed." = "Bu işlem SpringBoard'u yeniden başlatır ve açık uygulamaları kapatır.";
@@ -224,13 +224,13 @@
 "123 / -1" = "123 / -1";
 "Collection — use a plist tool" = "Koleksiyon yalnızca plist aracıyla düzenlenebilir";
 "HTTP %ld" = "HTTP kodu %ld";
-"KAMUI is MIT licensed and free for everyone. No allowlist, no tester group. Use only on devices you own or have permission to modify. UI inspired by mond. NeoSpring by neonmodder123/skadz108." = "KAMUI MIT lisanslıdır ve herkes için ücretsizdir. İzin listesi veya test grubu yoktur. Yalnızca size ait ya da değiştirme izniniz olan aygıtlarda kullanın. Arayüz mond'dan esinlenmiştir. NeoSpring, neonmodder123/skadz108 tarafından geliştirilmiştir.";
+"Trac3Cape is MIT licensed and free for everyone. No allowlist, no tester group. Use only on devices you own or have permission to modify. UI inspired by mond. NeoSpring by neonmodder123/skadz108." = "Trac3Cape MIT lisanslıdır ve herkes için ücretsizdir. İzin listesi veya test grubu yoktur. Yalnızca size ait ya da değiştirme izniniz olan aygıtlarda kullanın. Arayüz mond'dan esinlenmiştir. NeoSpring, neonmodder123/skadz108 tarafından geliştirilmiştir.";
 "Revert" = "Geri al";
-"The banner is shown inside KAMUI only. Changing the system Settings banner requires MDM/supervision enrollment. The class-2 fallback is off by default because moving Library can make the sandbox terminate the app." = "Banner yalnızca KAMUI içinde görünür. iOS Ayarları banner'ını değiştirmek için MDM/denetimli kayıt gerekir. Library'yi taşımak sistemin uygulamayı sonlandırmasına yol açabileceğinden Class-2 yedeği varsayılan olarak kapalıdır.";
+"The banner is shown inside Trac3Cape only. Changing the system Settings banner requires MDM/supervision enrollment. The class-2 fallback is off by default because moving Library can make the sandbox terminate the app." = "Banner yalnızca Trac3Cape içinde görünür. iOS Ayarları banner'ını değiştirmek için MDM/denetimli kayıt gerekir. Library'yi taşımak sistemin uygulamayı sonlandırmasına yol açabileceğinden Class-2 yedeği varsayılan olarak kapalıdır.";
 "The selected file is empty." = "Seçilen dosya boş.";
 "e.g. 2976" = "örn. 2976";
 "write error" = "yazma hatası";
-"%d descriptor(s) written.\n\n1. Open PosterBoard once so it discovers the new wallpapers.\n2. Close PosterBoard from the App Switcher.\n3. Return to KAMUI and tap Respring.\n4. After respring, touch and hold the Lock Screen, tap +, and select the wallpaper." = "%d tanımlayıcı yazıldı.\n\n1. Yeni duvar kâğıtlarını algılaması için PosterBoard’u açın.\n2. Uygulama Değiştirici’den PosterBoard’u kapatın.\n3. KAMUI’ye dönüp «SpringBoard’i yeniden başlat» seçeneğine dokunun.\n4. Yeniden başlatma sonrası Kilit Ekranı’na basılı tutun, «+» düğmesine dokunun ve duvar kâğıdını seçin.";
+"%d descriptor(s) written.\n\n1. Open PosterBoard once so it discovers the new wallpapers.\n2. Close PosterBoard from the App Switcher.\n3. Return to Trac3Cape and tap Respring.\n4. After respring, touch and hold the Lock Screen, tap +, and select the wallpaper." = "%d tanımlayıcı yazıldı.\n\n1. Yeni duvar kâğıtlarını algılaması için PosterBoard’u açın.\n2. Uygulama Değiştirici’den PosterBoard’u kapatın.\n3. Trac3Cape’ye dönüp «SpringBoard’i yeniden başlat» seçeneğine dokunun.\n4. Yeniden başlatma sonrası Kilit Ekranı’na basılı tutun, «+» düğmesine dokunun ve duvar kâğıdını seçin.";
 "temporary file write failed (%s)" = "geçici dosya yazılamadı (%s)";
 "escape to MobileGestalt failed (%lld)" = "MobileGestalt erişimi başarısız (%lld)";
 "MobileGestalt plist missing or invalid" = "MobileGestalt plist dosyası eksik veya geçersiz";

@@ -94,8 +94,8 @@ static NSDictionary *VTCheckResult(NSString *title, NSString *status, NSString *
                 result[@"supportedIOS"] = @(supportedIOS);
                 result[@"escapeMethods"] = escapeMethods;
                 result[@"escapeError"] = escapeError ?: @"";
-                NSString *mcmReason = mcmReady ? @"Обязательные функции MCM найдены динамически. Это ещё не доказывает доступ к системному контейнеру." : permissionError ?: localError ?: ([signing[@"expired"] boolValue] ? @"Срок встроенного профиля истёк; системные операции пропущены." : @"Обязательные MCM-функции отсутствуют или отключены после ошибки.");
-                [checks addObject:VTCheckResult(@"MCM / worse_query", mcmReady ? @"Функции доступны" : @"Пропущено", mcmReason)];
+                NSString *mcmReason = mcmReady ? [NSString stringWithFormat:@"MCM загружен; кандидатов на доступ к MobileGestalt: %lu. %@ Реальный доступ подтверждается только отдельными проверками чтения и записи.", (unsigned long)escapeMethods.count, escapeError ?: @""] : permissionError ?: localError ?: ([signing[@"expired"] boolValue] ? @"Срок встроенного профиля истёк; системные операции пропущены." : @"Обязательные MCM-функции отсутствуют или отключены после ошибки.");
+                [checks addObject:VTCheckResult(@"MCM / методы доступа", mcmReady ? (escapeMethods.count ? @"Кандидаты найдены" : @"Методы не найдены") : @"Пропущено", mcmReason)];
 
                 [self progress:@"MobileGestalt / CacheExtra" stage:VTStageCacheExtra checks:checks];
                 NSString *readError = nil, *parseError = nil, *writeError = nil;
@@ -119,7 +119,12 @@ static NSDictionary *VTCheckResult(NSString *title, NSString *status, NSString *
                 result[@"accessChecked"] = @(mcmReady); result[@"works"] = @(works);
                 result[@"read"] = @(readable); result[@"parsed"] = @(parsed); result[@"write"] = @(writable); result[@"restored"] = @(restored);
                 result[@"cacheExtraKeys"] = @([gestalt[@"CacheExtra"] count]);
-                result[@"posterWrite"] = @NO; result[@"posterError"] = @"PosterBoard проверяется отдельно при открытии инструмента; эта проверка анализирует MobileGestalt.";
+                NSString *posterError = nil;
+                NSString *posterContainer = mcmReady ? BQFindPosterBoardContainer(&posterError) : nil;
+                BOOL posterWritable = posterContainer.length && BQCheckAccess(posterContainer, YES, &posterError);
+                result[@"posterWrite"] = @(posterWritable);
+                result[@"posterContainer"] = posterContainer ?: @"";
+                result[@"posterError"] = posterWritable ? [NSString stringWithFormat:@"Контейнер найден и пробная запись пройдена; активное хранилище: %@.", BQPosterBoardDescriptorsPath(BQPosterBoardExtensions().firstObject) ?: @"не определено"] : (posterError ?: @"PosterBoard-контейнер не найден.");
 
                 [self progress:@"Рецепты и ключи CacheExtra" stage:VTStageRecipes checks:checks];
                 for (NSDictionary *recipe in VTRecipes()) {
@@ -127,7 +132,7 @@ static NSDictionary *VTCheckResult(NSString *title, NSString *status, NSString *
                     [recipes addObject:@{@"id":recipe[@"id"], @"title":recipe[@"title"], @"keysPresent":state[@"keysPresent"], @"canEdit":@([state[@"canEdit"] boolValue] && works), @"enabled":state[@"on"], @"effectVerified":@NO, @"warning":VTRecipeWarning(recipe, gestalt)}];
                     BQLog(@"Recipe %@: keysPresent=%@ writable=%d effectVerified=NO", recipe[@"id"], state[@"keysPresent"], works);
                 }
-                result[@"reason"] = works ? @"MCM-доступ к MobileGestalt подтверждён: чтение CacheExtra и пробная запись пройдены. Эффект конкретного твика проверяется отдельно." : permissionError ?: localError ?: readError ?: parseError ?: writeError ?: mcmReason;
+                result[@"reason"] = works ? @"MCM-доступ к MobileGestalt подтверждён: чтение CacheExtra и пробная запись пройдены. Эффект конкретного твика проверяется отдельно." : permissionError ?: localError ?: readError ?: parseError ?: writeError ?: (escapeError.length ? escapeError : mcmReason);
                 result[@"restricted"] = @(!privateAllowed);
             } @catch (NSException *exception) {
                 result[@"works"] = @NO; result[@"reason"] = exception.reason ?: @"Исключение ручной проверки перехвачено.";

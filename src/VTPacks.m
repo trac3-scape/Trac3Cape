@@ -213,10 +213,11 @@ NSArray<NSDictionary *> *VTReceipts(void) {
     [result sortUsingComparator:^NSComparisonResult(NSDictionary *a, NSDictionary *b) { return [b[@"createdAt"] compare:a[@"createdAt"]]; }]; return result;
 }
 BOOL VTRestoreReceipt(NSString *path, NSString **error) {
-    NSString *root = [VTDirectory(@"Backups") stringByAppendingString:@"/"];
-    if (![path.stringByStandardizingPath hasPrefix:root] || ![path.lastPathComponent isEqual:@"receipt.json"]) return VTFail(error, @"Некорректный путь копии.");
+    NSString *root = VTDirectory(@"Backups").stringByStandardizingPath;
+    NSString *dir = path.stringByDeletingLastPathComponent.stringByStandardizingPath;
+    if (![dir.stringByDeletingLastPathComponent isEqual:root] || ![path isEqual:[dir stringByAppendingPathComponent:@"receipt.json"]]) return VTFail(error, @"Некорректный путь копии.");
     NSMutableDictionary *receipt = [[NSJSONSerialization JSONObjectWithData:[NSData dataWithContentsOfFile:path] ?: NSData.data options:0 error:nil] mutableCopy];
-    if (![receipt isKindOfClass:NSMutableDictionary.class] || ![receipt[@"operations"] isKindOfClass:NSArray.class]) return VTFail(error, @"Журнал копии повреждён.");
+    if (![receipt isKindOfClass:NSMutableDictionary.class] || ![receipt[@"operations"] isKindOfClass:NSArray.class] || ![receipt[@"model"] isEqual:VTDeviceModel()] || ![receipt[@"build"] isEqual:VTOSBuild()]) return VTFail(error, @"Журнал копии повреждён или создан на другой сборке iOS.");
     for (NSDictionary *entry in receipt[@"operations"]) {
         if (![entry isKindOfClass:NSDictionary.class] || !(VTContainerPath(entry[@"container"]) || [entry[@"container"] isEqual:NSHomeDirectory()]) || !VTRelativePath(entry[@"path"]) || !VTRelativePath(entry[@"backup"]) || [entry[@"backup"] containsString:@"/"]) return VTFail(error, @"Журнал содержит некорректную цель.");
     }

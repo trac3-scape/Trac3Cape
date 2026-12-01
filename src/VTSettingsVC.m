@@ -24,7 +24,7 @@
 - (NSString *)tableView:(UITableView *)tableView titleForFooterInSection:(NSInteger)section {
     if (section == 0) return @"«Работает» означает подтверждённый доступ к MobileGestalt в текущем запуске. Каждый системный твик и пакет проверяются отдельно.";
     if (section == 2 && !BQGroupID().length) return @"Нет доступной для записи App Group. Рабочие файлы сохраняются в Documents; доступ к системным файлам проверяется отдельно.";
-    if (section == 5) return @"UIKit · классический непрозрачный интерфейс · красный OLED. KAMUI распространяется по MIT License; исходник и сведения о версии включены в проект.";
+    if (section == 5) return @"UIKit · классический непрозрачный интерфейс · красный OLED. Сведения о сторонних компонентах и их лицензиях включены в проект.";
     return nil;
 }
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)index {
@@ -57,7 +57,7 @@
         case 3: {
             if (index.row == 0) { cell.textLabel.text = @"Запуск: только меню"; cell.detailTextLabel.text = @"Все проверки выполняются вручную во вкладке «Проверка». Автопроверка выключена независимо от старых настроек."; break; }
             cell.textLabel.text = @"Запись MobileGestalt на месте";
-            cell.detailTextLabel.text = @"Использовать режим записи KAMUI с проверкой и откатом";
+            cell.detailTextLabel.text = @"Использовать проверяемую запись с резервной копией и откатом";
             UISwitch *sw = [UISwitch new]; sw.tag = index.row;
             sw.on = BQInPlaceWrite();
             [sw addTarget:self action:@selector(toggle:) forControlEvents:UIControlEventValueChanged]; cell.accessoryView = index.row == 1 ? VTWarningSwitch(sw, @"Возможность записи зависит от прав приложения и сборки iOS. Запись всегда проверяется повторным чтением.") : sw; break;
@@ -67,7 +67,7 @@
             cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
             if (index.row == 4) cell.textLabel.textColor = VTAccent(); break;
         case 5:
-            cell.textLabel.text = @[@"Trac3Cape 1.0.0", @"Исходник KAMUI", @"MIT License / KAMUI"][index.row];
+            cell.textLabel.text = @[@"Trac3Cape 1.0.0", @"Сторонние компоненты", @"Лицензии и уведомления"][index.row];
             if (index.row == 0) cell.detailTextLabel.text = @"19 модулей · проверяемые пакеты · восстановление";
             else cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
             break;
@@ -94,12 +94,20 @@
             case 4: BQConfirm(self, @"Перезапустить SpringBoard?", @"Сохраните изменения в открытых приложениях. Способ перезапуска зависит от сборки iOS.", ^{ BQRespring(); }); break;
         }
     }
-    if (index.section == 5 && index.row == 1) [UIApplication.sharedApplication openURL:[NSURL URLWithString:@"https://github.com/murk-sus/kamui-escape"] options:@{} completionHandler:nil];
+    if (index.section == 5 && index.row == 1) {
+        UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"Сторонние компоненты" message:@"Этот выпуск содержит компоненты с отдельными лицензиями. Текст уведомлений и исходные ссылки доступны в архиве исходников." preferredStyle:UIAlertControllerStyleAlert];
+        [alert addAction:[UIAlertAction actionWithTitle:@"Открыть репозиторий" style:UIAlertActionStyleDefault handler:^(__unused UIAlertAction *action) {
+            [UIApplication.sharedApplication openURL:[NSURL URLWithString:@"https://github.com/trac3-scape/Trac3Cape"] options:@{} completionHandler:nil];
+        }]];
+        [alert addAction:[UIAlertAction actionWithTitle:@"Закрыть" style:UIAlertActionStyleCancel handler:nil]];
+        [self presentViewController:alert animated:YES completion:nil];
+    }
     if (index.section == 5 && index.row == 2) {
-        UIViewController *vc = [UIViewController new]; vc.title = @"KAMUI / MIT";
+        UIViewController *vc = [UIViewController new]; vc.title = @"Лицензии";
         UITextView *text = [[UITextView alloc] initWithFrame:self.view.bounds]; text.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight; text.editable = NO;
         text.font = [UIFont monospacedSystemFontOfSize:12 weight:UIFontWeightRegular]; text.textContainerInset = UIEdgeInsetsMake(20,16,20,16);
-        text.text = [NSString stringWithContentsOfFile:[NSBundle.mainBundle pathForResource:@"KAMUI-LICENSE" ofType:@"txt"] encoding:NSUTF8StringEncoding error:nil]; vc.view = text;
+        NSString *license = [NSString stringWithContentsOfFile:[NSBundle.mainBundle pathForResource:@"THIRD-PARTY-NOTICES" ofType:@"txt"] encoding:NSUTF8StringEncoding error:nil];
+        text.text = license ?: @"Тексты лицензий находятся в архиве исходников."; vc.view = text;
         [self.navigationController pushViewController:vc animated:YES];
     }
 }
