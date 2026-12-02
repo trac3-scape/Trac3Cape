@@ -1,55 +1,87 @@
-name: iOS Build
+name: Build and publish Trac3Cape IPA
 
 on:
   push:
-    branches: [ "main" ]
-  pull_request:
-    branches: [ "main" ]
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
-  build:
-    name: Build
+  build-release:
+    name: Build unsigned IPA and publish release
     runs-on: macos-15
 
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Build for device
+      - name: Show Xcode version
+        run: xcodebuild -version
+
+      - name: Clean build
+        run: |
+          rm -rf "$RUNNER_TEMP/trac3cape-derived"
+          rm -rf Payload
+          rm -f Trac3Cape.ipa
+
+      - name: Build Trac3Cape for iPhone
         run: |
           set -o pipefail
-          xcodebuild build \
+
+          xcodebuild \
             -project VezdTW.xcodeproj \
             -scheme Trac3Cape \
             -configuration Release \
             -sdk iphoneos \
-            -derivedDataPath build \
+            -derivedDataPath "$RUNNER_TEMP/trac3cape-derived" \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
-            CODE_SIGN_IDENTITY=""
+            CODE_SIGN_IDENTITY="" \
+            build
+
+      - name: Verify built application
+        run: |
+          test -d "$RUNNER_TEMP/trac3cape-derived/Build/Products/Release-iphoneos/Trac3Cape.app"
+          test -f "$RUNNER_TEMP/trac3cape-derived/Build/Products/Release-iphoneos/Trac3Cape.app/Trac3Cape"
+          test -f "$RUNNER_TEMP/trac3cape-derived/Build/Products/Release-iphoneos/Trac3Cape.app/Info.plist"
 
       - name: Package IPA
         run: |
-          mkdir Payload
-          cp -R build/Build/Products/Release-iphoneos/Trac3Cape.app Payload/
-          zip -r Trac3Cape.ipa Payload
+          mkdir -p Payload
 
-      - name: Upload IPA
+          cp -R \
+            "$RUNNER_TEMP/trac3cape-derived/Build/Products/Release-iphoneos/Trac3Cape.app" \
+            Payload/Trac3Cape.app
+
+          /usr/bin/zip \
+            -qry \
+            Trac3Cape.ipa \
+            Payload
+
+          test -f Trac3Cape.ipa
+          ls -lh Trac3Cape.ipa
+
+      - name: Upload IPA artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Trac3Cape-ipa
+          name: Trac3Cape-unsigned-ipa
           path: Trac3Cape.ipa
+          if-no-files-found: error
+          retention-days: 30
 
-      - name: Publish to Release
+      - name: Publish IPA to GitHub Releases
         if: github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: latest
-          files: Trac3Cape.ipa
+          name: Trac3Cape latest
           prerelease: true
+          draft: false
+          generate_release_notes: false
+          overwrite_files: true
+          files: Trac3Cape.ipa
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
