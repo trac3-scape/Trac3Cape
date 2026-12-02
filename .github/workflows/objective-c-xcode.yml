@@ -16,21 +16,18 @@ concurrency:
 jobs:
   build-release:
     name: Build unsigned IPA and publish release
-
-    # Intel macOS runner. Не использует перегруженный arm64-пул macos-15.
-    runs-on: macos-15-large
+    runs-on: macos-15
 
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Show toolchain versions
+      - name: Show Xcode version
         run: |
           sw_vers
           xcodebuild -version
-          node --version
 
-      - name: Clean previous build files
+      - name: Clean build
         run: |
           rm -rf "$RUNNER_TEMP/trac3cape-derived"
           rm -rf Payload
@@ -53,30 +50,21 @@ jobs:
 
       - name: Verify built application
         run: |
+          set -euo pipefail
+
           APP_PATH="$RUNNER_TEMP/trac3cape-derived/Build/Products/Release-iphoneos/Trac3Cape.app"
 
           test -d "$APP_PATH"
           test -f "$APP_PATH/Trac3Cape"
           test -f "$APP_PATH/Info.plist"
 
-          echo "Built application:"
+          echo "Application built successfully:"
           ls -la "$APP_PATH"
 
       - name: Package unsigned IPA
         run: |
           set -euo pipefail
 
-          APP_PATH="$RUNNER_TEMP/trac3cape-derived/Build/Products/Release-iphoneos/Trac3Cape.app"
-
-          mkdir -p Payload
-          cp -R "$APP_PATH" Payload/Trac3Cape.app
-
-          /usr/bin/zip \
-            -qry \
-            Trac3Cape.ipa \
-            Payload
-
-          test -f Trac3Cape.ipa
           APP_PATH="$RUNNER_TEMP/trac3cape-derived/Build/Products/Release-iphoneos/Trac3Cape.app"
 
           mkdir -p Payload
