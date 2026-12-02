@@ -9,19 +9,28 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: trac3cape-ipa-build
+  cancel-in-progress: false
+
 jobs:
   build-release:
     name: Build unsigned IPA and publish release
+
+    # Intel macOS runner. Не использует перегруженный arm64-пул macos-15.
     runs-on: macos-15-large
 
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Show Xcode version
-        run: xcodebuild -version
+      - name: Show toolchain versions
+        run: |
+          sw_vers
+          xcodebuild -version
+          node --version
 
-      - name: Clean build
+      - name: Clean previous build files
         run: |
           rm -rf "$RUNNER_TEMP/trac3cape-derived"
           rm -rf Payload
@@ -29,7 +38,7 @@ jobs:
 
       - name: Build Trac3Cape for iPhone
         run: |
-          set -o pipefail
+          set -euo pipefail
 
           xcodebuild \
             -project VezdTW.xcodeproj \
@@ -44,17 +53,34 @@ jobs:
 
       - name: Verify built application
         run: |
-          test -d "$RUNNER_TEMP/trac3cape-derived/Build/Products/Release-iphoneos/Trac3Cape.app"
-          test -f "$RUNNER_TEMP/trac3cape-derived/Build/Products/Release-iphoneos/Trac3Cape.app/Trac3Cape"
-          test -f "$RUNNER_TEMP/trac3cape-derived/Build/Products/Release-iphoneos/Trac3Cape.app/Info.plist"
+          APP_PATH="$RUNNER_TEMP/trac3cape-derived/Build/Products/Release-iphoneos/Trac3Cape.app"
 
-      - name: Package IPA
+          test -d "$APP_PATH"
+          test -f "$APP_PATH/Trac3Cape"
+          test -f "$APP_PATH/Info.plist"
+
+          echo "Built application:"
+          ls -la "$APP_PATH"
+
+      - name: Package unsigned IPA
         run: |
-          mkdir -p Payload
+          set -euo pipefail
 
-          cp -R \
-            "$RUNNER_TEMP/trac3cape-derived/Build/Products/Release-iphoneos/Trac3Cape.app" \
-            Payload/Trac3Cape.app
+          APP_PATH="$RUNNER_TEMP/trac3cape-derived/Build/Products/Release-iphoneos/Trac3Cape.app"
+
+          mkdir -p Payload
+          cp -R "$APP_PATH" Payload/Trac3Cape.app
+
+          /usr/bin/zip \
+            -qry \
+            Trac3Cape.ipa \
+            Payload
+
+          test -f Trac3Cape.ipa
+          APP_PATH="$RUNNER_TEMP/trac3cape-derived/Build/Products/Release-iphoneos/Trac3Cape.app"
+
+          mkdir -p Payload
+          cp -R "$APP_PATH" Payload/Trac3Cape.app
 
           /usr/bin/zip \
             -qry \
@@ -72,12 +98,16 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
-      - name: Publish IPA to GitHub Releases
+      - name: Publish IPA to GitHub Release
         if: github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: latest
           name: Trac3Cape latest
+          body: |
+            Unsigned Trac3Cape IPA.
+
+            Sign this IPA with a device-valid certificate and provisioning profile before installation.
           prerelease: true
           draft: false
           generate_release_notes: false
