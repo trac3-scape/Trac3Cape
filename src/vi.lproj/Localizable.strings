@@ -187,7 +187,7 @@
 "Enter valid base64 data." = "Nhập dữ liệu Base64 hợp lệ.";
 "FAILED: %@" = "THẤT BẠI: %@";
 "Import a .tendies or .zip pack first." = "Trước tiên hãy nhập gói .tendies hoặc .zip.";
-"Import up to 5 packs. More than 15 is a bad idea. Applying writes descriptor folders into PosterBoard; use Reset to remove them." = "Nhập tối đa 5 gói; không nên vượt quá 15. Khi áp dụng, các thư mục descriptor được ghi vào PosterBoard; dùng Đặt lại để xóa.";
+"You can import multiple packs. Applying writes descriptor folders into PosterBoard; use Reset to remove them if a pack becomes stale." = "Bạn có thể nhập nhiều gói. Khi áp dụng, các thư mục descriptor được ghi vào PosterBoard; dùng Đặt lại để xóa gói đã cũ.";
 "In-place write keeps the same inode and is more likely to persist after reboot. Disable to use atomic replace." = "Ghi tại chỗ giữ nguyên inode và dễ tồn tại sau khi khởi động lại hơn. Tắt tùy chọn để thay thế nguyên tử.";
 "Key must not be empty." = "Khóa không được để trống.";
 "Marketing version (e.g. 27.2)" = "Phiên bản iOS (vd. 27.2)";

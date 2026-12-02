@@ -175,7 +175,7 @@
 
 - (NSString *)tableView:(UITableView *)tableView titleForFooterInSection:(NSInteger)section {
     if (section == 0) {
-        return NSLocalizedString(@"Import up to 5 packs. More than 15 is a bad idea. Applying writes descriptor folders into PosterBoard; use Reset to remove them.", nil);
+        return NSLocalizedString(@"You can import multiple packs. Applying writes descriptor folders into PosterBoard; use Reset to remove them if a pack becomes stale.", nil);
     }
     return nil;
 }

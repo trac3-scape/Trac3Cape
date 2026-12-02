@@ -81,7 +81,7 @@
 "Import .tendies" = "Import .tendies";
 "Import a .tendies or .zip pack first." = "Import a .tendies or .zip pack first.";
 "Import errors" = "Import errors";
-"Import up to 5 packs. More than 15 is a bad idea. Applying writes descriptor folders into PosterBoard; use Reset to remove them." = "Import up to 5 packs. More than 15 is a bad idea. Applying writes descriptor folders into PosterBoard; use Reset to remove them.";
+"You can import multiple packs. Applying writes descriptor folders into PosterBoard; use Reset to remove them if a pack becomes stale." = "You can import multiple packs. Applying writes descriptor folders into PosterBoard; use Reset to remove them if a pack becomes stale.";
 "Imported packs" = "Imported packs";
 "In-place write (persist after reboot)" = "In-place write (persist after reboot)";
 "In-place write keeps the same inode and is more likely to persist after reboot. Disable to use atomic replace." = "In-place write keeps the same inode and is more likely to persist after reboot. Disable to use atomic replace.";

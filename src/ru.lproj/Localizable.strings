@@ -193,7 +193,7 @@
 "Enter valid base64 data." = "Введите корректные данные Base64.";
 "FAILED: %@" = "ОШИБКА: %@";
 "Import a .tendies or .zip pack first." = "Сначала импортируйте набор .tendies или .zip.";
-"Import up to 5 packs. More than 15 is a bad idea. Applying writes descriptor folders into PosterBoard; use Reset to remove them." = "Импортируйте до 5 наборов; больше 15 не рекомендуется. Применение записывает папки дескрипторов в PosterBoard. Удалить их можно кнопкой сброса.";
+"You can import multiple packs. Applying writes descriptor folders into PosterBoard; use Reset to remove them if a pack becomes stale." = "Можно импортировать несколько наборов. Применение записывает папки дескрипторов в PosterBoard; если набор устарел, удалите его кнопкой сброса.";
 "In-place write keeps the same inode and is more likely to persist after reboot. Disable to use atomic replace." = "Запись на месте сохраняет тот же inode и чаще переживает перезагрузку. Отключите настройку для атомарной замены.";
 "Key must not be empty." = "Ключ не может быть пустым.";
 "Marketing version (e.g. 27.2)" = "Версия iOS (например, 27.2)";

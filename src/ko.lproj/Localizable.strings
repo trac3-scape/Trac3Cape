@@ -187,7 +187,7 @@
 "Enter valid base64 data." = "올바른 Base64 데이터를 입력하세요.";
 "FAILED: %@" = "실패: %@";
 "Import a .tendies or .zip pack first." = "먼저 .tendies 또는 .zip 팩을 가져오세요.";
-"Import up to 5 packs. More than 15 is a bad idea. Applying writes descriptor folders into PosterBoard; use Reset to remove them." = "최대 5개 팩을 가져오세요. 15개 초과는 권장하지 않습니다. 적용하면 PosterBoard에 디스크립터 폴더가 기록됩니다. 재설정으로 제거하세요.";
+"You can import multiple packs. Applying writes descriptor folders into PosterBoard; use Reset to remove them if a pack becomes stale." = "여러 팩을 가져올 수 있습니다. 적용하면 PosterBoard에 디스크립터 폴더가 기록되며, 오래된 팩은 재설정으로 제거할 수 있습니다.";
 "In-place write keeps the same inode and is more likely to persist after reboot. Disable to use atomic replace." = "제자리 쓰기는 동일한 inode를 유지해 재부팅 후에도 적용될 가능성이 높습니다. 끄면 원자적 교체를 사용합니다.";
 "Key must not be empty." = "키를 비워 둘 수 없습니다.";
 "Marketing version (e.g. 27.2)" = "마케팅 버전(예: 27.2)";

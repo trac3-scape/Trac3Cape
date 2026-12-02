@@ -187,7 +187,7 @@
 "Enter valid base64 data." = "أدخل بيانات Base64 صالحة.";
 "FAILED: %@" = "فشل: %@";
 "Import a .tendies or .zip pack first." = "استورد أولًا حزمة .tendies أو .zip.";
-"Import up to 5 packs. More than 15 is a bad idea. Applying writes descriptor folders into PosterBoard; use Reset to remove them." = "استورد حتى 5 حزم؛ لا يُنصح بأكثر من 15. يؤدي التطبيق إلى كتابة مجلدات الواصفات في PosterBoard؛ استخدم إعادة الضبط لإزالتها.";
+"You can import multiple packs. Applying writes descriptor folders into PosterBoard; use Reset to remove them if a pack becomes stale." = "يمكنك استيراد عدة حزم. يؤدي التطبيق إلى كتابة مجلدات الواصفات في PosterBoard؛ استخدم إعادة الضبط إذا أصبحت الحزمة قديمة.";
 "In-place write keeps the same inode and is more likely to persist after reboot. Disable to use atomic replace." = "تحافظ الكتابة في المكان على inode نفسه وتزيد فرصة بقاء التغيير بعد إعادة التشغيل. عطّلها لاستخدام الاستبدال الذري.";
 "Key must not be empty." = "يجب ألا يكون المفتاح فارغًا.";
 "Marketing version (e.g. 27.2)" = "إصدار iOS (مثل 27.2)";

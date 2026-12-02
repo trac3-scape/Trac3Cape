@@ -36,13 +36,21 @@ static int gTraversalState; // 0 unknown, 1 works, -1 unsupported
 static dispatch_queue_t gWorkQueue;
 static NSString *gLastEscapeMethod;
 static BOOL gActiveGroupSymlink;
+static BOOL bq_prefers_class7(void);
 static BOOL bq_method_matches(NSString *method) {
     NSString *preferred = [[NSUserDefaults standardUserDefaults] stringForKey:@"Trac3CapeEscapeMethod"];
+    // iOS 27.2+ requires class 7; an older persisted choice must not disable it.
+    if (bq_prefers_class7() && [method isEqualToString:@"class7-app-group"]) return YES;
     return !preferred.length || [preferred isEqualToString:method];
 }
 static BOOL bq_uses_modern_posters(void) {
     NSOperatingSystemVersion os = NSProcessInfo.processInfo.operatingSystemVersion;
     return os.majorVersion > 26 || (os.majorVersion == 26 && os.minorVersion >= 4);
+}
+
+static BOOL bq_prefers_class7(void) {
+    NSOperatingSystemVersion os = NSProcessInfo.processInfo.operatingSystemVersion;
+    return os.majorVersion > 27 || (os.majorVersion == 27 && os.minorVersion >= 2);
 }
 static NSString *bq_pb_provider_for_folder(NSString *folder) {
     NSString *lower = folder.lowercaseString;
@@ -491,11 +499,10 @@ static int64_t bq_escape_attempt(NSString *target, NSString **linkOut) {
     bq_load_mcm();
     int64_t last = -1;
 
-    // 1. Old bad_query: class 13 + part-domain traversal. No app group needed.
-    //    Works on builds where the traversal is not patched (27.0.x), fails on 27.2.
-    // A cached failure is only an optimization for automatic scans; manual
-    // detection must retry the explicitly selected method on every run.
-    if (bq_method_matches(@"class13-traversal") &&
+    // On iOS 27.2 and later the App Group class-7 route is the known working
+    // path. Avoid noisy legacy probes first; older systems retain the fallback
+    // order below. A manually selected legacy method still remains testable.
+    if (!bq_prefers_class7() && bq_method_matches(@"class13-traversal") &&
         (gTraversalState >= 0 || [[[NSUserDefaults standardUserDefaults] stringForKey:@"Trac3CapeEscapeMethod"] isEqualToString:@"class13-traversal"]) &&
         target.isAbsolutePath) {
         NSString *dom = [bq_dots(12) stringByAppendingString:target];
@@ -528,7 +535,7 @@ static int64_t bq_escape_attempt(NSString *target, NSString **linkOut) {
     }
 
     // 3. Class 13 direct MobileGestalt query (some 27.0.x builds).
-    if (bq_method_matches(@"class13-direct") && [target isEqualToString:kMGCaches]) {
+    if (!bq_prefers_class7() && bq_method_matches(@"class13-direct") && [target isEqualToString:kMGCaches]) {
         NSString *p = nil;
         int64_t h = bq_query_escape(13, kMGGroup, YES, 3, @"", 0x8100000000ULL,
                                     @"class13-direct", &p);
@@ -542,7 +549,7 @@ static int64_t bq_escape_attempt(NSString *target, NSString **linkOut) {
     }
 
     // 4. Class 12 geod part-domain traversal (older builds).
-    if (bq_method_matches(@"class12-geod-traversal") && target.isAbsolutePath) {
+    if (!bq_prefers_class7() && bq_method_matches(@"class12-geod-traversal") && target.isAbsolutePath) {
         NSString *dom = [bq_dots(12) stringByAppendingString:target];
         NSString *p = nil;
         int64_t h = bq_query_escape(12, @"com.apple.geod", NO, 3, dom, 0x8100000000ULL,
@@ -601,6 +608,12 @@ NSArray<NSDictionary *> *BQDetectEscapeMethods(NSString **err) {
     NSString *lastError = nil;
     @try {
         for (NSString *identifier in identifiers) {
+            // Legacy class-12/13 routes are patched on iOS 27.2+. Report them
+            // as unsupported without performing a failing private query.
+            if (bq_prefers_class7() && ![identifier isEqualToString:@"class7-app-group"]) {
+                [available addObject:@{ @"id": identifier, @"name": identifier, @"available": @NO, @"reason": @"Эта стратегия отключена на iOS 27.2+: используется App Group class 7." }];
+                continue;
+            }
             BQSetPreferredEscapeMethod(identifier);
             NSString *probeError = nil;
             // Escape the directory, not the plist: class-7 redirects Caches to
@@ -617,8 +630,13 @@ NSArray<NSDictionary *> *BQDetectEscapeMethods(NSString **err) {
             }
         }
     } @finally {
-        if (saved.length && [identifiers containsObject:saved]) BQSetPreferredEscapeMethod(saved);
-        else BQSetPreferredEscapeMethod(nil);
+        if (bq_prefers_class7() && saved.length && ![saved isEqualToString:@"class7-app-group"]) {
+            BQSetPreferredEscapeMethod(@"class7-app-group");
+        } else if (saved.length && [identifiers containsObject:saved]) {
+            BQSetPreferredEscapeMethod(saved);
+        } else {
+            BQSetPreferredEscapeMethod(nil);
+        }
         gLastEscapeMethod = nil;
     }
     if (lastError.length && err) *err = lastError;
@@ -1017,10 +1035,13 @@ static NSData *bq_inflate_raw(const uint8_t *src, NSUInteger srcLen, NSUInteger 
     return out;
 }
 
-static const NSUInteger kMaxTendiesArchiveBytes = 128U * 1024U * 1024U;
+// Modern PosterBoard packs can contain more descriptors and metadata than the
+// original small test archives. Keep extraction bounded for normal iOS memory
+// pressure while allowing substantially larger valid packs through validation.
+static const NSUInteger kMaxTendiesArchiveBytes = 256U * 1024U * 1024U;
 static const uint32_t kMaxTendiesEntryBytes = 64U * 1024U * 1024U;
 static const uint64_t kMaxTendiesExpandedBytes = 512ULL * 1024ULL * 1024ULL;
-static const uint16_t kMaxTendiesEntries = 4096;
+static const uint16_t kMaxTendiesEntries = 16384;
 
 static BOOL bq_zip_path_ok(NSString *name, NSString **cleanOut) {
     if (!name.length) return NO;
@@ -1241,16 +1262,34 @@ NSString *BQPosterBoardDescriptorsPath(NSString *ext) {
              bq_pb_store_version(container), ext]];
 }
 
-static BOOL bq_is_pb_container(NSString *path) {
+static NSInteger bq_pb_candidate_score(NSString *path) {
     NSString *link = nil;
     int64_t h = BQEscape(path, &link);
-    if (h < 0) return NO;
+    if (h < 0) return 0;
     NSString *prb = [link stringByAppendingPathComponent:@"Library/Application Support/PRBPosterExtensionDataStore"];
     struct stat st;
-    BOOL ok = (stat(prb.fileSystemRepresentation, &st) == 0 && S_ISDIR(st.st_mode));
+    NSInteger score = (stat(prb.fileSystemRepresentation, &st) == 0 && S_ISDIR(st.st_mode)) ? 1 : 0;
+    if (score) {
+        NSArray *versions = [[NSFileManager defaultManager] contentsOfDirectoryAtPath:prb error:nil];
+        for (NSString *version in versions) {
+            if (version.integerValue <= 0 || version.integerValue > 1000) continue;
+            NSString *extensions = [prb stringByAppendingPathComponent:[version stringByAppendingPathComponent:@"Extensions"]];
+            BOOL isDir = NO;
+            if ([[NSFileManager defaultManager] fileExistsAtPath:extensions isDirectory:&isDir] && isDir) {
+                score = 2;
+                for (NSString *provider in BQPosterBoardExtensions()) {
+                    NSString *descriptors = [[extensions stringByAppendingPathComponent:provider] stringByAppendingPathComponent:@"descriptors"];
+                    if ([[NSFileManager defaultManager] fileExistsAtPath:descriptors isDirectory:&isDir] && isDir) { score = 3; break; }
+                }
+                if (score == 3) break;
+            }
+        }
+    }
     BQEndEscape(h);
-    return ok;
+    return score;
 }
+
+static BOOL bq_is_pb_container(NSString *path) { return bq_pb_candidate_score(path) >= 2; }
 
 NSString *BQFindPosterBoardContainer(NSString **err) {
     NSString *cached = [[NSUserDefaults standardUserDefaults] stringForKey:@"BQPBContainer"];
@@ -1269,17 +1308,31 @@ NSString *BQFindPosterBoardContainer(NSString **err) {
         NSString *s = [NSString stringWithUTF8String:lst];
         free(lst);
         NSArray *lines = [s componentsSeparatedByString:@"\n"];
-        int n = 0;
+        NSString *best = nil;
+        NSInteger bestScore = 0;
+        NSUInteger n = 0;
         for (NSString *line in lines) {
             if (!line.length) continue;
-            if (++n > 400) break;
-            if (bq_is_pb_container(line)) {
-                [[NSUserDefaults standardUserDefaults] setObject:line forKey:@"BQPBContainer"];
-                [[NSUserDefaults standardUserDefaults] synchronize];
-                BQLog(@"PosterBoard container: %@", line);
-                return line;
+            n++;
+            NSInteger score = bq_pb_candidate_score(line);
+            // A real provider directory is a definitive match; avoid probing
+            // every remaining inode on normal devices.
+            if (score == 3) {
+                best = line;
+                bestScore = score;
+                break;
             }
-            if (n % 50 == 0) BQLog(@"PB scan: %d", n);
+            if (score > bestScore || (score == bestScore && score > 0 && [line compare:best options:NSLiteralSearch] == NSOrderedAscending)) {
+                best = line;
+                bestScore = score;
+            }
+            if (n % 500 == 0) BQLog(@"PB scan: %lu", (unsigned long)n);
+        }
+        if (best.length && bestScore >= 2) {
+            [[NSUserDefaults standardUserDefaults] setObject:best forKey:@"BQPBContainer"];
+            [[NSUserDefaults standardUserDefaults] synchronize];
+            BQLog(@"PosterBoard container: %@ score=%ld", best, (long)bestScore);
+            return best;
         }
     }
     if (err) *err = @"PosterBoard container not found";
@@ -1572,13 +1625,13 @@ BOOL BQApplyTendies(NSURL *url, int *count, NSString **err) {
         NSDictionary *attributes = [[NSFileManager defaultManager] attributesOfItemAtPath:url.path error:nil];
         unsigned long long fileSize = [attributes[NSFileSize] unsignedLongLongValue];
         if (fileSize > kMaxTendiesArchiveBytes) {
-            if (err) *err = @"ZIP archive exceeds the 128 MB import limit";
+            if (err) *err = @"ZIP archive exceeds the 256 MB import limit";
             return NO;
         }
     }
     NSData *data = [NSData dataWithContentsOfURL:url];
     if (data.length > kMaxTendiesArchiveBytes) {
-        if (err) *err = @"ZIP archive exceeds the 128 MB import limit";
+        if (err) *err = @"ZIP archive exceeds the 256 MB import limit";
         return NO;
     }
     if (data.length < 4 || ((const uint8_t *)data.bytes)[0] != 'P' || ((const uint8_t *)data.bytes)[1] != 'K') {
@@ -1626,6 +1679,7 @@ BOOL BQApplyTendies(NSURL *url, int *count, NSString **err) {
             BQLog(@"apply: restored full container tree (%lu descriptor(s))",
                   (unsigned long)folders.count);
             bq_write_pb_refresh_prefs(container);
+            VTFinishChange(recovery, YES);
             [fm removeItemAtPath:tmp error:nil];
             if (count) *count = MAX(1, (int)folders.count);
             return YES;
@@ -1693,6 +1747,7 @@ BOOL BQApplyTendies(NSURL *url, int *count, NSString **err) {
         return NO;
     }
     bq_finalize_descriptor_backups(installed);
+    VTFinishChange(recovery, YES);
     [[NSFileManager defaultManager] removeItemAtPath:tmp error:nil];
     if (count) *count = (int)installed.count;
     return YES;
@@ -1735,6 +1790,7 @@ BOOL BQResetPosterBoard(NSString **err) {
         return NO;
     }
     bq_write_pb_refresh_prefs(container);
+    VTFinishChange(recovery, YES);
     return YES;
 }
 

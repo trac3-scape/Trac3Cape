@@ -94,8 +94,10 @@ static NSDictionary *VTCheckResult(NSString *title, NSString *status, NSString *
                 result[@"supportedIOS"] = @(supportedIOS);
                 result[@"escapeMethods"] = escapeMethods;
                 result[@"escapeError"] = escapeError ?: @"";
-                NSString *mcmReason = mcmReady ? [NSString stringWithFormat:@"MCM загружен; кандидатов на доступ к MobileGestalt: %lu. %@ Реальный доступ подтверждается только отдельными проверками чтения и записи.", (unsigned long)escapeMethods.count, escapeError ?: @""] : permissionError ?: localError ?: ([signing[@"expired"] boolValue] ? @"Срок встроенного профиля истёк; системные операции пропущены." : @"Обязательные MCM-функции отсутствуют или отключены после ошибки.");
-                [checks addObject:VTCheckResult(@"MCM / методы доступа", mcmReady ? (escapeMethods.count ? @"Кандидаты найдены" : @"Методы не найдены") : @"Пропущено", mcmReason)];
+                NSUInteger workingMethods = 0;
+                for (NSDictionary *method in escapeMethods) if ([method[@"available"] boolValue]) workingMethods++;
+                NSString *mcmReason = mcmReady ? [NSString stringWithFormat:@"MCM загружен; рабочих методов доступа: %lu из %lu. %@ Реальный доступ подтверждается отдельными проверками чтения и записи.", (unsigned long)workingMethods, (unsigned long)escapeMethods.count, workingMethods ? @"Используется рабочий метод App Group." : (escapeError ?: @"")] : permissionError ?: localError ?: ([signing[@"expired"] boolValue] ? @"Срок встроенного профиля истёк; системные операции пропущены." : @"Обязательные MCM-функции отсутствуют или отключены после ошибки.");
+                [checks addObject:VTCheckResult(@"MCM / методы доступа", mcmReady ? (workingMethods ? @"Рабочий метод найден" : @"Методы не найдены") : @"Пропущено", mcmReason)];
 
                 [self progress:@"MobileGestalt / CacheExtra" stage:VTStageCacheExtra checks:checks];
                 NSString *readError = nil, *parseError = nil, *writeError = nil;

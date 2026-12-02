@@ -187,7 +187,7 @@
 "Enter valid base64 data." = "Geçerli Base64 verisi girin.";
 "FAILED: %@" = "BAŞARISIZ: %@";
 "Import a .tendies or .zip pack first." = "Önce bir .tendies veya .zip paketi içe aktarın.";
-"Import up to 5 packs. More than 15 is a bad idea. Applying writes descriptor folders into PosterBoard; use Reset to remove them." = "En fazla 5 paket içe aktarın; 15'ten fazlası önerilmez. Uygulama descriptor klasörlerini PosterBoard'a yazar; kaldırmak için Sıfırla'yı kullanın.";
+"You can import multiple packs. Applying writes descriptor folders into PosterBoard; use Reset to remove them if a pack becomes stale." = "Birden fazla paket içe aktarabilirsiniz. Uygulama descriptor klasörlerini PosterBoard'a yazar; eskiyen bir paketi kaldırmak için Sıfırla'yı kullanın.";
 "In-place write keeps the same inode and is more likely to persist after reboot. Disable to use atomic replace." = "Yerinde yazma aynı inode'u korur ve yeniden başlatma sonrasında kalma olasılığı daha yüksektir. Kapatırsanız atomik değiştirme kullanılır.";
 "Key must not be empty." = "Anahtar boş olamaz.";
 "Marketing version (e.g. 27.2)" = "Pazarlama sürümü (örn. 27.2)";

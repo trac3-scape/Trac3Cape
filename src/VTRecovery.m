@@ -92,6 +92,19 @@ void VTFinishChange(NSString *path, BOOL success) {
     NSMutableDictionary *journal = [[NSDictionary dictionaryWithContentsOfFile:path] mutableCopy];
     if (!journal) return;
     journal[@"state"] = success ? @"changed" : @"needsReview";
+    if (success) {
+        NSString *container = journal[@"container"], *relative = journal[@"path"];
+        NSString *link = nil;
+        int64_t handle = BQEscape(container, &link);
+        if (handle >= 0) {
+            NSString *target = [link stringByAppendingPathComponent:relative];
+            NSString *treeError = nil;
+            NSDictionary *afterTree = VTTree(target, &treeError);
+            if (afterTree) journal[@"afterTree"] = afterTree;
+            else BQLog(@"Recovery after-state unavailable for %@: %@", relative, treeError ?: @"unknown error");
+            BQEndEscape(handle);
+        }
+    }
     VTJournal(journal, path, NULL);
     dispatch_async(dispatch_get_main_queue(), ^{ [NSNotificationCenter.defaultCenter postNotificationName:VTRecoveryChanged object:nil]; });
 }
@@ -114,8 +127,17 @@ static BOOL VTRestoreChange(NSDictionary *entry, NSString **error) {
     NSString *container = entry[@"container"], *relative = entry[@"path"];
     if (!VTSafeContainer(container) || !VTSafeRelative(relative) || ![entry[@"tree"] isKindOfClass:NSDictionary.class] || ![entry[@"model"] isEqual:VTDeviceModel()] || ![entry[@"build"] isEqual:VTOSBuild()]) return VTRecoveryError(error, @"Копия повреждена или создана на другой сборке iOS.");
     NSString *journalPath = entry[@"journalPath"], *backup = [journalPath.stringByDeletingLastPathComponent stringByAppendingPathComponent:@"before"];
+    if (![entry[@"afterTree"] isKindOfClass:NSDictionary.class]) return VTRecoveryError(error, @"Для этой операции нет подтверждённого состояния после записи; автоматический откат заблокирован.");
     if ([entry[@"existed"] boolValue] && ![entry[@"tree"] isEqual:VTTree(backup, error)]) return VTRecoveryError(error, @"Контрольные суммы резервной копии не совпадают.");
     if ([[[container stringByAppendingPathComponent:relative] stringByStandardizingPath] isEqual:BQMobileGestaltPath()] && [entry[@"existed"] boolValue]) {
+        NSString *link = nil;
+        int64_t probeHandle = BQEscape(container, &link);
+        if (probeHandle < 0) return VTRecoveryError(error, @"Нет доступа к MobileGestalt для проверки отката.");
+        NSString *current = [link stringByAppendingPathComponent:relative];
+        NSDictionary *currentTree = VTTree(current, error);
+        BOOL matches = currentTree && [currentTree isEqual:entry[@"afterTree"]];
+        BQEndEscape(probeHandle);
+        if (!matches) return VTRecoveryError(error, @"MobileGestalt изменён после операции; откат заблокирован.");
         NSData *data = [NSData dataWithContentsOfFile:backup];
         if (!BQWritePath(container, relative, data, error)) return NO;
         NSMutableDictionary *journal = [entry mutableCopy]; [journal removeObjectForKey:@"journalPath"]; journal[@"state"] = @"restored";
@@ -146,7 +168,25 @@ static BOOL VTRestoreChange(NSDictionary *entry, NSString **error) {
                 [fm removeItemAtPath:stage error:nil];
                 VTRecoveryError(error, e.localizedDescription ?: @"Запись исходника не прошла проверку.");
             } else if (exists) [fm removeItemAtPath:old error:nil];
-        } else { ok = !exists || [fm removeItemAtPath:target error:&e]; if (!ok) VTRecoveryError(error, e.localizedDescription); }
+        } else {
+            // The journal only proves that the target was absent at backup time.
+            // It does not prove that a later file was created by this operation.
+            // Never delete unrelated data during Full Boot without an after-state
+            // identity recorded by the writer.
+            if (exists) {
+                NSDictionary *afterTree = entry[@"afterTree"];
+                NSDictionary *currentTree = afterTree ? VTTree(target, error) : nil;
+                if (afterTree && currentTree && [afterTree isEqual:currentTree]) {
+                    ok = [fm removeItemAtPath:target error:&e];
+                    if (!ok) VTRecoveryError(error, e.localizedDescription);
+                } else {
+                    ok = NO;
+                    VTRecoveryError(error, @"Цель была создана или изменена после операции; удаление заблокировано для защиты данных.");
+                }
+            } else {
+                ok = YES;
+            }
+        }
         if (ok) {
             NSMutableDictionary *journal = [entry mutableCopy]; [journal removeObjectForKey:@"journalPath"]; journal[@"state"] = @"restored";
             ok = VTJournal(journal, journalPath, error);
