@@ -8,7 +8,7 @@ Trac3Cape currently includes:
 - Verified write, backup, receipt, rollback, Full Boot, and Respring flows.
 - arm64 IPA and source archive packaging.
 - Startup and launch-journal tests.
-- GitHub Actions packaging on the supported `macos-15` runner.
+- GitHub Actions packaging on the supported `macos-15-large` runner.
 
 Not proven by local builds:
 

@@ -24,7 +24,7 @@ The catalog contains 19 modules and 16 built-in recipes. A catalog entry describ
 
 ## Build
 
-The GitHub Actions workflow uses the supported GitHub-hosted ARM64 runner label `macos-15`. Do not use `macos-14-arm64-us-xl`; that configuration is not supported by GitHub-hosted Actions.
+The GitHub Actions workflow uses the supported GitHub-hosted Intel runner label `macos-15-large`. The host architecture does not affect the arm64 iOS target produced by Xcode. Do not use `macos-14-arm64-us-xl`; that configuration is not supported by GitHub-hosted Actions.
 
 On macOS, open `VezdTW.xcodeproj` and build the `Trac3Cape` scheme. On Linux/WSL with clang, lld, Node.js, and an iOS SDK:
 
